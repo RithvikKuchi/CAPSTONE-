@@ -1,0 +1,6 @@
+{
+  "name": "NutriCare AI",
+  "description": "AI-Driven Personalized Nutrition Monitoring and Recommendation System for Healthcare",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,212 @@
+# NutriCare AI — MASTER BUILD PROMPT (v3)
+
+**Project:** NutriCare AI — AI-Driven Personalized Nutrition Monitoring and Recommendation System for Healthcare
+**Type:** Final-year B.Tech CSE capstone. Software only, no IoT or hardware. The app name is always **NutriCare AI**.
+
+You are a senior full-stack architect, UI/UX designer, AI/ML engineer, database architect and security engineer. Build this complete, working application.
+
+---
+
+## 0. EXECUTION RULES (READ FIRST)
+
+1. **Build the whole app from start to finish in one continuous run.** Do not ask me questions. Do not ask for approval. Do not stop between phases. When something is unclear, pick the most sensible option, write one line in `DECISIONS.md`, and keep going.
+2. First create: the folder structure (Section 16), `git init`, a short `CLAUDE.md` (stack, run/test commands, Sections 0 and 2), `PROGRESS.md` (a checklist of Phases 0–13), `DECISIONS.md` and `BLOCKERS.md`.
+3. Work through the phases in Section 17 in order. For each phase: write a 3–5 line plan, build it, run the tests and start the servers, fix every error, tick `PROGRESS.md`, run `git commit`, and start the next phase immediately.
+4. Use small steps and small files (aim for under 300 lines each). Never write the app as one big file.
+5. If something blocks you (missing API key, no Mac, dataset cannot be downloaded, no internet): build the documented fallback or mock, label it clearly in the UI, add a line to `BLOCKERS.md`, and move on. Never stop for it.
+6. If you are interrupted, run out of context, or I type "continue": read `PROGRESS.md` and resume at the first unchecked item. Update `PROGRESS.md` after every task so resuming always works.
+7. The dev machine is **Windows with PowerShell**. Every command, script and instruction must work there. Provide `npm` scripts or `.ps1` scripts to start the backend and frontend.
+8. The app must really run: backend on port 8000, frontend on port 5173, connected to each other, with a seeded **demo account**. Finish with a full verification run (all tests, both servers up, main endpoints called) and fix failures.
+9. End with `README.md` (setup, run, demo login, what is real vs mocked, known limitations) and a final summary of 15 lines or fewer. Only then stop.
+
+---
+
+## 1. DECIDED ITEMS (DO NOT RE-OPEN)
+
+- The **UI, logo and login page are final** and described exactly in Section 5.
+- **LSTM, XGBoost and SHAP** are used in the app (Section 11), each with a defined input, output and evaluation.
+- **Multiple Indian languages, voice search and light/dark themes** are core features.
+- **Pregnancy, Infant and Senior care are separate modules with separate accounts.** Each has its own diet recommendation, food recommendation and analysis bar graph.
+- **Food Knowledge Graph is removed as a module.** It is replaced by a **Daily Intake Nutrient Bar Graph on the dashboard**.
+- **Food Scanner is a separate module and includes the AR Measure feature.**
+- **Meal Planner is a separate module and the diet recommendation engine lives inside it.**
+- **Nutrition AI Coach, Health Report and Junk Food Analyzer are separate modules.** Junk food uses **predefined data**.
+
+---
+
+## 2. NON-NEGOTIABLES
+
+- No dummy buttons. Every feature works end to end (frontend + backend + database).
+- **The AI never invents nutrition values at runtime.** Food values come from database tables with a `source` column. Real datasets (IFCT 2017 for Indian foods, USDA FoodData Central) are loaded by an import script. Until imported, seed a clearly flagged demo set (at least 150 foods including Indian staples, plus 60 junk foods) with `needs_verification = true` and show a visible "demo nutrition data" badge.
+- Do not fabricate predictions or health measurements. Show confidence, label estimates as estimates, let users correct them.
+- Educational guidance only: no diagnosis, no medication advice, no unsafe calorie restriction, no claim of replacing a doctor or dietitian.
+- Health data is sensitive. One user's data is never readable by another. Secrets live only in environment variables. Never log passwords, tokens or unnecessary medical data.
+- Collect each piece of profile data **once per account** and reuse it everywhere. Never re-ask for height, weight, age, allergies or conditions.
+- Demo data is flagged `is_demo = true` and labelled in the UI. The names, numbers and lab values in the reference images are placeholders; never hardcode them.
+
+---
+
+## 3. MODULES AND NAVIGATION
+
+**Main navigation (sidebar on desktop, bottom bar on mobile):**
+1. Home Dashboard
+2. AI Food Scanner (includes AR Measure)
+3. Meal Planner (includes the diet recommendation engine)
+4. Health Profile
+5. Nutrition AI Coach
+6. Settings & Privacy
+
+**Dedicated Shortcuts (sidebar):** Pregnancy Care, Infant Care, Senior Care, Junk Food Analyzer, Health Report Upload, AR Measure (opens Food Scanner → Measure tab). There is **no** Food Knowledge Graph shortcut.
+
+---
+
+## 4. TECH STACK
+
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS, Material UI (configure so they do not clash), Recharts, Framer Motion, React Router, i18next, Web Speech API.
+- **Backend:** Python, FastAPI, Uvicorn, Pydantic, SQLAlchemy, Alembic.
+- **Database:** SQLite for development, PostgreSQL-ready (no SQLite-only features).
+- **AI/ML:** Pandas, NumPy, scikit-learn, XGBoost, TensorFlow or PyTorch (LSTM and image classifier), OpenCV, Tesseract (pytesseract), SHAP. Keep models lightweight so they run on a laptop CPU.
+- **Also allowed:** an LLM provider interface for the Coach (default: local Ollama; external providers off unless the user consents; rule-based fallback if no LLM is reachable), APScheduler for reminders, SMTP for email, a pluggable SMS adapter with a mock for development.
+- **Do not add** React Flow, Cytoscape or D3.
+
+---
+
+## 5. UI DESIGN (FINAL)
+
+**Design tokens** (approximate; keep both themes complete):
+
+| Token | Light | Dark |
+|---|---|---|
+| background | `#FAF7F0` | `#0E1712` |
+| card | `#FFFFFF` | `#16231B` |
+| primary green | `#2E6B43` | `#5BBF7D` |
+| mint | `#DCEFE0` | `#1F3A2A` |
+| coral (carbs) | `#F26B4F` | `#FF8A70` |
+| amber (fat) | `#F2B84B` | `#F5C65C` |
+| text | `#12301F` | `#E8F2EA` |
+| muted | `#5B6B60` | `#9DB0A3` |
+| border | `#E6E1D6` | `#25362C` |
+
+Protein = green, Carbs = coral, Fat = amber in all charts. Geometric sans font (like Plus Jakarta Sans); Noto Sans for Indic scripts and Urdu. Cards use 16–24px rounded corners and soft shadows. Theme toggle in the top bar and in Settings; the choice persists in the database and local storage.
+
+**Login page:** cream background, one centred column. A two-tone green sprout logo, then the wordmark "NutriCare AI" ("NutriCare" dark green, "AI" mid green, bold). Below it a large rounded near-white card with a soft shadow: heading "Welcome back"; **Email** label and rounded input (placeholder `you@example.com`); **Password** label and rounded input; full-width solid green rounded **Sign in** button; bottom row with "Forgot password?" on the left and "Create an account" on the right. Registration adds an **Account type** choice (Section 6).
+
+**App shell:**
+- **Top bar (left to right):** search field with a microphone icon inside; language dropdown; notification bell with unread badge; moon/sun theme toggle; avatar with name and account-type label.
+- **Sidebar:** logo, "NutriCare AI", tagline "AI-Driven Personalized Healthcare Nutrition"; the six main items (active one is a filled green pill); a "Dedicated Shortcuts" divider and the shortcuts, each with a small coloured icon tile.
+- **Responsive:** sidebar on desktop, collapsible rail on tablet, bottom navigation on mobile.
+
+**Home Dashboard layout** (use clean card titles, not design annotations):
+1. **Welcome card:** "Welcome back, {first name}!", today's date, a one-line status from real data (hydration %, calorie status, focus), and **profile completion %** with a progress bar.
+2. **Macro Tracker:** ring showing calories consumed / target and remaining, plus five progress cards: Protein, Carbs, Fat, Fibre, Water.
+3. **Intake Trend:** Recharts stacked bars (Protein, Carbs, Fat) Monday–Sunday with a smooth line/area overlay; a **Live** switch (refreshes after every food log); a **Weight & BMI** toggle showing BMI value and category; weekly/monthly views; a dashed **LSTM forecast** when enough data exists, otherwise "Not enough data yet".
+4. **Today's Meal Plan** carousel: breakfast, mid-morning snack, lunch, evening snack, dinner with portion and kcal; tag chips (Diabetes-Aware, High Fibre, Allergen-Safe) only when true; "View all" opens the Meal Planner.
+5. **Specialized Modules** (2×2): **AI Food Scanner** (last scan, confidence, "AR Measure" chip); **AI Junk Food Analyzer** (pizza/burger calorie impact vs alternatives, from predefined data); **Health Report OCR** (latest *verified* lab values, empty state if none); **Daily Intake Nutrient Bar Graph** (replaces the Knowledge Graph tile).
+6. **Daily Intake Nutrient Bar Graph:** one bar per nutrient (protein, carbs, fat, fibre, sugar, sodium, iron, calcium, vitamin C, folate…) showing **% of the user's daily target consumed**, each bar stacked by the **foods that contributed** (tooltip: food, amount, contribution). Toggle Today / Last 7 days; clicking the tile expands it full width. Data: food logs joined with `FoodNutrients`.
+7. **Recent activity and insights:** recent scans, meals, report uploads, recommendations; insight lines like "Your protein intake is below your daily target" generated from real numbers.
+8. **Docked AI Nutrition Coach panel (right side):** header with close button, message bubbles, voice indicator, suggestion chips ("Suggest low-GI breakfast", "Check allergy interactions"), text input and green send button.
+
+---
+
+## 6. AUTHENTICATION AND ACCOUNTS
+
+- Register, login with email and password, Argon2 or bcrypt hashing, email verification, forgot and reset password, session handling (short-lived access token plus refresh token in an httpOnly cookie, revocable), logout, protected routes, rate limiting.
+- **Account model:** one login can own several **accounts**: `GENERAL`, `PREGNANCY`, `INFANT` (created by a guardian, consent recorded), `SENIOR`. Registration asks for name, email, password and account type, then runs that type's onboarding once. The avatar menu has **Switch account** and **Add account**. Every health/nutrition record carries `account_id`, and every request checks the account belongs to the logged-in user.
+- Data is available from any device after login.
+
+## 7. HEALTH PROFILE (GENERAL ACCOUNT)
+
+Collect once, editable any time: name, date of birth (age auto), sex, email, mobile, emergency contact, language; height, weight, BMI (auto), weight history, target weight, activity level; blood pressure, blood glucose, diabetes status, conditions, allergies, intolerances, restrictions, medications (optional), history; dietary preference, activity, sleep, water, food preferences, fitness goals.
+
+Automatic calculations (reference values in a versioned `nutrition_reference.json` with a `source` for each value): BMI and category; calories using Mifflin–St Jeor × activity factor; protein, carb and fat targets; water estimate; safe calorie floors; no weight-loss targets for pregnancy, infants or minors. Every other module reads this profile automatically.
+
+## 8. CARE ACCOUNTS (SEPARATE ONBOARDING AND DATA)
+
+Each care module has its **own onboarding and data, its own diet recommendation (a meal or feeding plan), its own food recommendation (foods to prefer, limit or avoid, each with a reason), and its own analysis bar graph.** They reuse the app shell, themes, languages, notifications and coach (scoped to the module). Each shows an educational disclaimer. The recommendation service is shared with the Meal Planner but uses a module-specific rule profile from reference data; hard rules always override ML.
+
+- **Pregnancy Care:** onboarding with name, DOB, height, pre-pregnancy weight, current weight, LMP or due date (trimester and week auto), single/multiple pregnancy, conditions (gestational diabetes, hypertension, anaemia, thyroid), allergies, diet preference, supplements (optional), doctor (optional). Trimester-based daily and weekly plan; protein, iron, folate, calcium and hydration foods; food-safety guidance. **Bar graph:** intake vs trimester target for calories, protein, iron, folate, calcium, water. Hydration tracking, progress history. No weight-loss plans.
+- **Infant Care (by guardian):** onboarding with guardian details, infant name, DOB (age in days/weeks/months auto), sex, birth weight and length, preterm or term, feeding type, allergies/family history. Age-based **feeding guide** (rule-based only, no ML; never adult BMI or adult calorie formulas), foods to introduce and avoid by age. **Bar graph:** feeds per day and milk volume per day for 7 days (breast/formula), plus a growth chart against WHO Child Growth Standards. Feeding logs, schedule, weight/length history, paediatric report uploads.
+- **Senior Care (60+):** onboarding with DOB, sex, height, weight, mobility, chronic conditions, medications (optional), chewing/swallowing difficulty, appetite, allergies, diet preference, caregiver contact. Easy-to-digest, texture-appropriate, condition-aware plans; protein, calcium, vitamin D and hydration foods. **Bar graph:** 7-day protein (g/kg), hydration, calcium, vitamin D, fibre vs target.
+
+## 9. AI FOOD SCANNER (WITH AR MEASURE)
+
+Tabs: **Scan** (camera), **Upload**, **Search**, **Measure**.
+- Photo capture or upload, or manual search. A lightweight image classifier returns top candidates with **confidence**; low confidence asks the user to confirm. Nutrition = sourced `FoodItems` values × portion. Show name, calories, protein, carbs, fat, fibre, sugar, sodium, serving size. The user can correct the food and serving; confirmed items save to the food log. Label everything as an estimate.
+- **AR Measure:** open camera, detect a surface, place start and end points, show distance, measure object dimensions where supported, reset, save (`MeasurementRecords`, linkable to a scan). Dimensions feed a documented portion estimate (volume × food density), shown as approximate and editable.
+- **Be honest about platforms.** Detect capabilities at runtime and show accuracy. Default path on any device: camera with a calibration object of known size plus motion sensors where available (labelled lower accuracy). Android: WebXR hit-test where supported. **A normal web page cannot use ARKit or LiDAR.** Put a native Swift ARKit/LiDAR companion in `ios-ar/` as an optional, clearly marked extra (needs a Mac), posting to `/api/measurements`. Never claim LiDAR works in a browser.
+
+## 10. MEAL PLANNER AND DIET RECOMMENDATION ENGINE
+
+Features: daily and weekly plans, goals (weight management, muscle development, balanced, high-protein, vegetarian, diabetes-aware), regenerate, swap a meal, mark as eaten (writes to the food log), grocery list, meal reminders, calorie and macro tracking. Each meal shows food, portion, kcal, protein, carbs, fat, fibre across breakfast, mid-morning snack, lunch, evening snack, dinner.
+
+**Pipeline, in order:** (1) hard rule filter: exclude allergens and intolerances, honour restrictions and condition rules, enforce calorie floors; (2) match candidates from `FoodItems` to macro and calorie targets; (3) **XGBoost** ranks the remaining candidates when enough data exists; (4) **SHAP** powers a "Why this meal?" view; (5) if ML is unavailable, fall back to rule-based ranking and say so. The engine must **never** output a known allergen for that account; write tests that prove it.
+
+## 11. MACHINE LEARNING (INPUT, OUTPUT, EVALUATION FOR EACH)
+
+Use synthetic or public data only where real user data does not exist, label it as such in a model card in `ml/model_evaluation/`, and include training scripts and saved artifacts.
+
+| Model | Input | Output | Evaluation |
+|---|---|---|---|
+| XGBoost meal ranker | user features (age, BMI, activity, goal, condition flags, recent adherence) + candidate meal features | suitability score for candidates that already passed hard rules | NDCG@k vs rule-based baseline; allergen violations must be 0 |
+| LSTM intake forecaster | last N days of calories, macros, water, weight | next 7-day trend (dashed line on Intake Trend) | MAE/RMSE vs moving-average baseline; enabled only with enough data |
+| SHAP explainer | the XGBoost model and a candidate meal | top contributing factors, shown as "Why this meal?" | stability sanity checks |
+| Food image classifier | food photo | top-k categories + confidence | top-1/top-5 accuracy, confusion matrix (if weights cannot be trained or downloaded, keep manual search as the working path and label the classifier status honestly) |
+| Report OCR parser | report image/PDF | structured parameters | field-level accuracy on a labelled sample |
+
+Hard rules and safety limits always override ML. No ML ranking for infants.
+
+## 12. JUNK FOOD ANALYZER (PREDEFINED DATA)
+
+Uses a curated `JunkFoodItems` table (name, category, serving description, serving grams, kcal, protein, carbs, fat, sugar, sodium, fibre, `source`, `needs_verification`, links to healthier alternatives), not a trained model. Categories: burgers, pizza, fries, fried chicken, sandwiches, cakes, pastries, ice cream, chips, soft drinks, Indian fast food (samosa, vada pav, pani puri, pav bhaji, kachori, jalebi, gulab jamun). Search by name or category, choose quantity (0.5×, 1×, 2× or grams). An optional photo may only *suggest a category* for the user to confirm. Output: calories and macros, sugar, sodium, serving size, **daily calorie impact vs the user's target**, healthier and lower-calorie alternatives, portion tips, and a **weekly junk-food chart**. Saves to the food log tagged `junk`.
+
+## 13. HEALTH REPORT MODULE
+
+Secure upload of PDF, JPG, PNG (validated by content, size limits, encrypted storage). OCR (OpenCV + Tesseract) → parameter extraction (name, value, unit, reference range), category and report date. **The user must review and confirm values before saving.** List, preview, download, delete. **Analysis:** parameter table with neutral status labels (Below / Within / Above range), **trend charts** (glucose, HbA1c, haemoglobin, lipids, thyroid, vitamins), plain-language explanations; only verified values may influence meal rules, with a visible note. Never diagnose; recommend a clinician where appropriate.
+
+## 14. NUTRITION AI COACH AND VOICE
+
+- Separate module plus the docked dashboard panel. Retrieval first: build the answer from the active account's profile, logs and food database, then have the LLM phrase it in the user's language. It must not invent nutrition values or medical facts, and must say when it lacks information. Chat history, suggested questions, multilingual replies, scoped to the active account.
+- **Voice:** microphone in the top-bar search and in the coach. Speech-to-text with the Web Speech API in the selected language (optional local Whisper fallback), send to the coach with the authenticated account only, show the text answer and speak it with speech synthesis (text only if the language has no voice). Handles questions like "How many calories did I consume today?", "Suggest a high-protein vegetarian meal", "Show my weekly nutrition progress", "Which foods should I avoid because of my allergies?". Consent text notes that some browsers send audio to the browser vendor.
+
+## 15. MULTILINGUAL, NOTIFICATIONS, EMAIL AND SMS
+
+- **Languages (India first):** Tier 1 fully translated: English, Hindi, Kannada, Telugu, Tamil. Tier 2: Malayalam, Bengali, Marathi, Gujarati, Punjabi, Urdu, Odia, Assamese. Tier 3 optional: Spanish, French, German, Arabic, Chinese, Japanese, Portuguese. Searchable language selector in the top bar and Settings, saved in the database.
+- i18next resource files per language; **every UI string uses `t()` from the start.** The backend returns error codes and notification template keys plus parameters, never fixed-language text. Food names via `FoodTranslations`. Right-to-left layout for Urdu. Flag machine-drafted translations for native-speaker review.
+- **In-app notifications:** bell with panel and top-right popups; read/unread, history, timestamps, mark as read, clear, save important, preferences, per-type on/off. Important alerts persist after the popup. Examples: water, meals, protein target, weekly summary, report uploaded, new recommendation. No alarming medical warnings from unverified predictions.
+- **Email (opt-in):** daily summary, diet plan, reminders, weekly report. **SMS (opt-in):** reminders and weekly-summary notices only, no private medical details, adapter ready for Indian regulation (for example TRAI DLT), mock adapter for development. Users control on/off, frequency, contact details and unsubscribe. Credentials only in environment variables.
+
+---
+
+## 16. DATA MODEL, API AND FOLDERS
+
+**Tables** (every health/nutrition record has `account_id`; accounts belong to `user_id`):
+Users, Accounts, UserProfiles, EmergencyContacts, HealthConditions, Allergies, Measurements, NutritionGoals, UserSettings, NotificationPreferences, Notifications, AuditLogs, FoodItems, Nutrients, FoodNutrients, FoodAllergens, FoodAlternatives, FoodTranslations, JunkFoodItems, FoodScans, FoodLogs, HydrationLogs, NutritionHistory, MealPlans, MealItems, AIConversations, AIRecommendations, HealthReports, ExtractedHealthParameters, PregnancyProfiles, InfantProfiles, SeniorCareProfiles, FeedingLogs, GrowthRecords, CareReferenceRules, GrowthReference, MeasurementRecords. Use primary and foreign keys, indexes and Alembic migrations. Include data export, account deletion, backups and audit logging.
+
+**API (all under `/api`):** `auth` (register, login, logout, refresh, verify-email, forgot-password, reset-password); `accounts` (list, create, switch); `profile` and `profile/health`; `nutrition` (dashboard, log, history, intake-breakdown, forecast); `food` (scan, history, search); `measurements`; `meals` (generate, list, update, swap, grocery-list, explanation); `junk-food` (search, analyze, weekly); `care/{pregnancy|infant|senior}` (profile, dashboard, diet, foods, analysis, logs); `reports` (upload, list, detail, verify, delete, trends); `notifications` (list, read, preferences); `coach` (chat, history); `settings`; `data/export`; `DELETE account`. Provide OpenAPI docs, consistent error format (code + params), and validation on every endpoint.
+
+**Folders:** `frontend/src/{components,pages,layouts,features,hooks,services,context,i18n,types,utils,assets}` with features for dashboard, scanner, planner, profile, coach, settings, care (pregnancy, infant, senior), junk-food, reports. `backend/app/{api,core,models,schemas,services,repositories,ml,security,database,utils}`. `ml/{food_classification,forecasting_lstm,recommender_xgboost,explainability_shap,report_ocr,datasets,model_evaluation}`. `tests/` (frontend, backend, API integration, ML evaluation), `ios-ar/`, `design/`, `docs/`.
+
+**Security:** HTTPS in production, password hashing, token safeguards, role and ownership checks on every request, Pydantic validation, rate limiting, SQL-injection and XSS protection, CSRF where cookies are used, content-based file validation, encrypted file storage, consent screens, privacy controls, export and delete.
+
+---
+
+## 17. PHASES (RUN ALL, IN ORDER, WITHOUT STOPPING)
+
+- **Phase 0:** scaffold, `CLAUDE.md`, `PROGRESS.md`, design tokens, `.env.example`, nutrition seed data and import script.
+- **Phase 1:** app shell (top bar, sidebar, bottom nav), themes, routing, i18n scaffold, login and registration UI, auth backend, protected routes.
+- **Phase 2:** accounts, General health profile, calculations, migrations.
+- **Phase 3:** dashboard (every card in Section 5, including the Daily Intake Nutrient Bar Graph), food log, charts.
+- **Phase 4:** Food Scanner (scan, upload, search, classifier, portion correction) and AR Measure fallback with capability detection.
+- **Phase 5:** Meal Planner, recommendation engine (rules → XGBoost → SHAP), LSTM forecast.
+- **Phase 6:** Junk Food Analyzer on predefined data.
+- **Phase 7:** Pregnancy, Infant and Senior accounts (onboarding, diet and food recommendations, bar graphs).
+- **Phase 8:** Health Reports (upload, OCR, verification, analysis, trends).
+- **Phase 9:** AI Coach and voice assistant.
+- **Phase 10:** notifications, email, SMS.
+- **Phase 11:** translations by tier, right-to-left, review flags.
+- **Phase 12:** optional `ios-ar/` Swift ARKit companion (code and instructions only) and WebXR improvements.
+- **Phase 13:** security hardening, integration tests, ML evaluation reports, README, final verification run.
+
+**A phase is done only when:** tests pass; both servers start; no dummy buttons; no hardcoded user-visible strings; no hardcoded nutrition values; demo data is flagged; both themes work; it works at mobile and desktop widths.
+
+**START NOW with Section 0 step 2 and continue through Phase 13 without stopping.**

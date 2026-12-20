@@ -1,0 +1,739 @@
+{
+  "source": "NBH Student Dining Menu 03/11/26 - 16/11/26",
+  "sourcePdf": "/assets/aistudio/001_5812ec5c.pdf",
+  "anchorTuesday": "2026-11-03",
+  "note": "Menu can change as per Chef direction and availability of raw material in market. Nutritional values are IFCT-2017/standard-recipe estimates (needs_review: true).",
+  "needsClinicianReview": true,
+  "days": [
+    {
+      "cycleDay": 1,
+      "sourceDate": "2026-11-03",
+      "weekday": "Tuesday",
+      "weekdayIndex": 2,
+      "week": 1,
+      "specialEvent": null,
+      "slots": {
+        "breakfast": [
+          { "name": "Pongal", "course": "main", "diet": "veg" },
+          { "name": "Medu Wada", "course": "main", "diet": "veg" },
+          { "name": "Peanut Chutney / Sambar", "course": "condiment", "diet": "veg", "allergens": ["peanuts"] },
+          { "name": "Ragi Malt", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Boiled Egg", "course": "egg", "diet": "nonveg", "containsEgg": true, "qty": 2, "unit": "pcs", "allergens": ["eggs"] },
+          { "name": "Banana", "course": "fruit", "diet": "veg", "qty": 1, "unit": "pc" },
+          { "name": "Bread / Jam & Butter", "course": "bread", "diet": "veg", "allergens": ["gluten", "dairy"] },
+          { "name": "Corn Flakes", "course": "cereal", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Milk", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Tea & Coffee", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Boost", "course": "beverage", "diet": "veg", "allergens": ["dairy", "gluten"] }
+        ],
+        "lunch": [
+          { "name": "Aloo Capsicum Masala", "course": "curry", "diet": "veg" },
+          { "name": "Cluster Beans with Green Moong Dal", "course": "side", "diet": "veg" },
+          { "name": "Peas Pulao", "course": "rice", "diet": "veg" },
+          { "name": "Chapati", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Akukura Pappu", "course": "dal", "diet": "veg" },
+          { "name": "Steamed Rice", "course": "rice", "diet": "veg" },
+          { "name": "Salad (Beetroot & Cucumber)", "course": "salad", "diet": "veg" },
+          { "name": "Plain Curd", "course": "curd", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Mango Thokku Pickle", "course": "pickle", "diet": "veg" }
+        ],
+        "hitea": [
+          { "name": "Maggi", "course": "snack", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Corn Flakes", "course": "cereal", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Rusk", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Milk, Tea, Coffee & Boost", "course": "beverage", "diet": "veg", "allergens": ["dairy"] }
+        ],
+        "dinner": [
+          { "name": "Egg Bhurji", "raw": "Egg Egg Bhurji", "course": "curry", "diet": "nonveg", "containsEgg": true, "fontRed": true, "allergens": ["eggs"] },
+          { "name": "Kaju Tomato Masala", "course": "curry", "diet": "veg", "allergens": ["tree_nuts"] },
+          { "name": "Dal Tadka", "course": "dal", "diet": "veg" },
+          { "name": "Chapati", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Steamed Rice", "course": "rice", "diet": "veg" },
+          { "name": "Pappu Rasam", "course": "side", "diet": "veg" },
+          { "name": "Lacha Onion", "course": "salad", "diet": "veg" },
+          { "name": "Curd", "course": "curd", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Pickle", "course": "pickle", "diet": "veg" },
+          { "name": "Fruit Custard", "course": "dessert", "diet": "veg", "highlighted": true, "allergens": ["dairy"] }
+        ]
+      }
+    },
+    {
+      "cycleDay": 2,
+      "sourceDate": "2026-11-04",
+      "weekday": "Wednesday",
+      "weekdayIndex": 3,
+      "week": 1,
+      "specialEvent": null,
+      "slots": {
+        "breakfast": [
+          { "name": "Poha", "course": "main", "diet": "veg" },
+          { "name": "Masala Uttappam", "course": "main", "diet": "veg" },
+          { "name": "Peanut Chutney / Sambar", "course": "condiment", "diet": "veg", "allergens": ["peanuts"] },
+          { "name": "Oat Malt", "course": "beverage", "diet": "veg", "allergens": ["gluten", "dairy"] },
+          { "name": "Boiled Egg", "course": "egg", "diet": "nonveg", "containsEgg": true, "qty": 2, "unit": "pcs", "allergens": ["eggs"] },
+          { "name": "Banana", "course": "fruit", "diet": "veg", "qty": 1, "unit": "pc" },
+          { "name": "Bread / Jam & Butter", "course": "bread", "diet": "veg", "allergens": ["gluten", "dairy"] },
+          { "name": "Wheat Flakes", "course": "cereal", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Milk", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Tea & Coffee", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Boost", "course": "beverage", "diet": "veg", "allergens": ["dairy", "gluten"] }
+        ],
+        "lunch": [
+          { "name": "Black Channa Masala", "course": "curry", "diet": "veg" },
+          { "name": "Brinjal Fry", "course": "side", "diet": "veg" },
+          { "name": "Tomato Rice", "course": "rice", "diet": "veg" },
+          { "name": "Chapati", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Sambar", "course": "dal", "diet": "veg" },
+          { "name": "Steamed Rice", "course": "rice", "diet": "veg" },
+          { "name": "Salad (Carrot & Cucumber)", "course": "salad", "diet": "veg" },
+          { "name": "Plain Curd", "course": "curd", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Boti", "course": "papad", "diet": "veg" },
+          { "name": "Dosakaya Pachadi", "modifier": "Spicy", "course": "pickle", "diet": "veg" },
+          { "name": "Semiya Payasam", "course": "dessert", "diet": "veg", "allergens": ["dairy", "gluten"] }
+        ],
+        "hitea": [
+          { "name": "Sweet Corn (Masala Separate)", "course": "snack", "diet": "veg" },
+          { "name": "Corn Flakes", "course": "cereal", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Bread with Jam", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Milk, Tea, Coffee & Boost", "course": "beverage", "diet": "veg", "allergens": ["dairy"] }
+        ],
+        "dinner": [
+          { "name": "Chicken Vepudu", "course": "curry", "diet": "nonveg", "fontRed": true },
+          { "name": "Chilly Paneer Dry", "course": "curry", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Akukura Pappu", "course": "dal", "diet": "veg" },
+          { "name": "Chapati", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Steamed Rice", "course": "rice", "diet": "veg" },
+          { "name": "Rasam", "course": "side", "diet": "veg" },
+          { "name": "Lacha Onion", "course": "salad", "diet": "veg" },
+          { "name": "Curd", "course": "curd", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Pickle", "course": "pickle", "diet": "veg" }
+        ]
+      }
+    },
+    {
+      "cycleDay": 3,
+      "sourceDate": "2026-11-05",
+      "weekday": "Thursday",
+      "weekdayIndex": 4,
+      "week": 1,
+      "specialEvent": null,
+      "slots": {
+        "breakfast": [
+          { "name": "Millet Bisibella Bath with Karaa Boondi", "raw": "Milet Bisibilla Bath with Karaa Boondi", "course": "main", "diet": "veg" },
+          { "name": "Urad Dal Bonda", "course": "main", "diet": "veg" },
+          { "name": "Peanut Chutney", "course": "condiment", "diet": "veg", "allergens": ["peanuts"] },
+          { "name": "Ragi Malt", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Boiled Egg", "course": "egg", "diet": "nonveg", "containsEgg": true, "qty": 2, "unit": "pcs", "allergens": ["eggs"] },
+          { "name": "Banana", "course": "fruit", "diet": "veg", "qty": 1, "unit": "pc" },
+          { "name": "Bread / Jam & Butter", "course": "bread", "diet": "veg", "allergens": ["gluten", "dairy"] },
+          { "name": "Chocos (In Bowl)", "course": "cereal", "diet": "veg", "allergens": ["gluten", "dairy"] },
+          { "name": "Milk", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Tea & Coffee", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Boost", "course": "beverage", "diet": "veg", "allergens": ["dairy", "gluten"] }
+        ],
+        "lunch": [
+          { "name": "Tomato Drumstick Kura", "course": "curry", "diet": "veg" },
+          { "name": "Thootakura Talimpu", "course": "side", "diet": "veg" },
+          { "name": "Podi Rice", "course": "rice", "diet": "veg" },
+          { "name": "Chapati", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Beerakaya Pappu", "course": "dal", "diet": "veg" },
+          { "name": "Steamed Rice", "course": "rice", "diet": "veg" },
+          { "name": "Salad (Beetroot & Cucumber)", "course": "salad", "diet": "veg" },
+          { "name": "Plain Curd", "course": "curd", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Mango Pickle", "course": "pickle", "diet": "veg" }
+        ],
+        "hitea": [
+          { "name": "Muri Gugoni", "course": "snack", "diet": "veg" },
+          { "name": "Corn Flakes", "course": "cereal", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Rusk", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Cold Beverage", "course": "beverage", "diet": "veg" },
+          { "name": "Milk, Tea, Coffee & Boost", "course": "beverage", "diet": "veg", "allergens": ["dairy"] }
+        ],
+        "dinner": [
+          { "name": "Nilagiri Korma", "course": "curry", "diet": "veg", "ambiguousDiet": true },
+          { "name": "Aloo Jeera", "course": "side", "diet": "veg", "highlighted": true },
+          { "name": "Tomato Dal", "course": "dal", "diet": "veg" },
+          { "name": "Chapati", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Steamed Rice", "course": "rice", "diet": "veg" },
+          { "name": "Pepper Rasam", "course": "side", "diet": "veg" },
+          { "name": "Curd", "course": "curd", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Pickle", "course": "pickle", "diet": "veg" },
+          { "name": "Nelavanka", "course": "dessert", "diet": "veg", "highlighted": true, "allergens": ["dairy"] }
+        ]
+      }
+    },
+    {
+      "cycleDay": 4,
+      "sourceDate": "2026-11-06",
+      "weekday": "Friday",
+      "weekdayIndex": 5,
+      "week": 1,
+      "specialEvent": null,
+      "slots": {
+        "breakfast": [
+          { "name": "Rava Upma", "raw": "Ravva Upma", "course": "main", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Mini Pesarattu (Onion, Jeera, Green Chilli & Coriander)", "course": "main", "diet": "veg" },
+          { "name": "Peanut Chutney / Sambar", "course": "condiment", "diet": "veg", "allergens": ["peanuts"] },
+          { "name": "Oat Malt", "course": "beverage", "diet": "veg", "allergens": ["gluten", "dairy"] },
+          { "name": "Boiled Egg", "course": "egg", "diet": "nonveg", "containsEgg": true, "qty": 2, "unit": "pcs", "allergens": ["eggs"] },
+          { "name": "Banana", "course": "fruit", "diet": "veg", "qty": 1, "unit": "pc" },
+          { "name": "Bread / Jam & Butter", "course": "bread", "diet": "veg", "allergens": ["gluten", "dairy"] },
+          { "name": "Corn Flakes", "course": "cereal", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Milk", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Tea & Coffee", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Boost", "course": "beverage", "diet": "veg", "allergens": ["dairy", "gluten"] }
+        ],
+        "lunch": [
+          { "name": "Veg Chettinad", "course": "curry", "diet": "veg" },
+          { "name": "Beetroot Poriyal", "course": "side", "diet": "veg" },
+          { "name": "Andhra Veg Pulao", "modifier": "Spicy", "course": "rice", "diet": "veg" },
+          { "name": "Sambar", "course": "dal", "diet": "veg" },
+          { "name": "Steamed Rice", "course": "rice", "diet": "veg" },
+          { "name": "Salad (Carrot & Cucumber)", "course": "salad", "diet": "veg" },
+          { "name": "Plain Curd", "course": "curd", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "South Indian Papad", "course": "papad", "diet": "veg" },
+          { "name": "Vankaya Pachadi", "modifier": "Spicy", "course": "pickle", "diet": "veg" },
+          { "name": "Sweet Boondi", "course": "dessert", "diet": "veg" }
+        ],
+        "hitea": [
+          { "name": "Dal Vada", "course": "snack", "diet": "veg" },
+          { "name": "Corn Flakes", "course": "cereal", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Bread with Jam", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Milk, Tea, Coffee & Boost", "course": "beverage", "diet": "veg", "allergens": ["dairy"] }
+        ],
+        "dinner": [
+          { "name": "Chicken Chettinad", "course": "curry", "diet": "nonveg", "fontRed": true, "highlighted": true },
+          { "name": "Paneer Chettinad", "course": "curry", "diet": "veg", "highlighted": true, "allergens": ["dairy"] },
+          { "name": "Bagara Rice", "course": "rice", "diet": "veg" },
+          { "name": "Steamed Rice", "course": "rice", "diet": "veg" },
+          { "name": "Mixed Veg Raita", "course": "curd", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Rasam", "course": "side", "diet": "veg" },
+          { "name": "Lacha Onion", "course": "salad", "diet": "veg" },
+          { "name": "Pickle", "course": "pickle", "diet": "veg" }
+        ]
+      }
+    },
+    {
+      "cycleDay": 5,
+      "sourceDate": "2026-11-07",
+      "weekday": "Saturday",
+      "weekdayIndex": 6,
+      "week": 1,
+      "specialEvent": null,
+      "slots": {
+        "breakfast": [
+          { "name": "Semiya Upma", "raw": "Samiya upma", "course": "main", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Dosa / Bombay Chutney", "course": "main", "diet": "veg" },
+          { "name": "Peanut Chutney / Sambar", "course": "condiment", "diet": "veg", "allergens": ["peanuts"] },
+          { "name": "Ragi Malt", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Boiled Sweet Corn", "course": "snack", "diet": "veg", "vegSubstituteForEggSlot": true },
+          { "name": "Banana", "course": "fruit", "diet": "veg", "qty": 1, "unit": "pc" },
+          { "name": "Bread / Jam & Butter", "course": "bread", "diet": "veg", "allergens": ["gluten", "dairy"] },
+          { "name": "Wheat Flakes", "course": "cereal", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Milk", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Tea & Coffee", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Boost", "course": "beverage", "diet": "veg", "allergens": ["dairy", "gluten"] }
+        ],
+        "lunch": [
+          { "name": "Bendakaya Pulusu", "course": "curry", "diet": "veg" },
+          { "name": "Potato Chips", "course": "side", "diet": "veg" },
+          { "name": "Pulihora", "course": "rice", "diet": "veg" },
+          { "name": "Chapati", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Dal Tadka", "course": "dal", "diet": "veg" },
+          { "name": "Steamed Rice", "course": "rice", "diet": "veg" },
+          { "name": "Salad (Beetroot & Cucumber)", "course": "salad", "diet": "veg" },
+          { "name": "Plain Curd", "course": "curd", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Lemon Pickle", "course": "pickle", "diet": "veg" }
+        ],
+        "hitea": [
+          { "name": "White Channa Sundal", "course": "snack", "diet": "veg" },
+          { "name": "Corn Flakes", "course": "cereal", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Rusk", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Milk, Tea, Coffee & Boost", "course": "beverage", "diet": "veg", "allergens": ["dairy"] }
+        ],
+        "dinner": [
+          { "name": "Plain Idly", "course": "main", "diet": "veg" },
+          { "name": "Khara Bath", "course": "main", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Peanut Chutney / Sambar", "course": "condiment", "diet": "veg", "allergens": ["peanuts"] },
+          { "name": "Steamed Rice", "course": "rice", "diet": "veg" },
+          { "name": "Curd", "course": "curd", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Lemon Pickle", "course": "pickle", "diet": "veg" },
+          { "name": "Kada Prasada", "course": "dessert", "diet": "veg", "highlighted": true, "allergens": ["gluten", "dairy"] }
+        ]
+      }
+    },
+    {
+      "cycleDay": 6,
+      "sourceDate": "2026-11-08",
+      "weekday": "Sunday",
+      "weekdayIndex": 0,
+      "week": 1,
+      "specialEvent": "Diwali Menu",
+      "slots": {
+        "breakfast": [
+          { "name": "Vegetable Kichadi", "course": "main", "diet": "veg" },
+          { "name": "Wheat Paratha", "course": "main", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Aloo Batani Curry", "course": "condiment", "diet": "veg" },
+          { "name": "Oat Malt", "course": "beverage", "diet": "veg", "allergens": ["gluten", "dairy"] },
+          { "name": "Boiled Egg", "course": "egg", "diet": "nonveg", "containsEgg": true, "qty": 2, "unit": "pcs", "allergens": ["eggs"] },
+          { "name": "Banana", "course": "fruit", "diet": "veg", "qty": 1, "unit": "pc" },
+          { "name": "Bread / Jam & Butter", "course": "bread", "diet": "veg", "allergens": ["gluten", "dairy"] },
+          { "name": "Chocos (In Bowl)", "course": "cereal", "diet": "veg", "allergens": ["gluten", "dairy"] },
+          { "name": "Milk", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Tea & Coffee", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Boost", "course": "beverage", "diet": "veg", "allergens": ["dairy", "gluten"] }
+        ],
+        "lunch": [
+          { "name": "Chicken Dum Biryani with Basmati Rice", "course": "rice", "diet": "nonveg", "fontRed": true },
+          { "name": "Paneer Biryani with Basmati Rice", "course": "rice", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Mirchi Ka Salan", "course": "curry", "diet": "veg", "allergens": ["peanuts"] },
+          { "name": "Tomato Dal", "course": "dal", "diet": "veg" },
+          { "name": "Steamed Rice", "course": "rice", "diet": "veg" },
+          { "name": "Onion Salad", "course": "salad", "diet": "veg" },
+          { "name": "Raita", "raw": "Raitha", "course": "curd", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Mixed Veg Pickle", "course": "pickle", "diet": "veg" },
+          { "name": "Ice Cream", "course": "dessert", "diet": "veg", "qty": 1, "unit": "pc", "allergens": ["dairy"] }
+        ],
+        "hitea": [
+          { "name": "Vada Pav", "course": "snack", "diet": "veg", "qty": 2, "unit": "pcs", "highlighted": true, "allergens": ["gluten"] },
+          { "name": "Corn Flakes", "course": "cereal", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Bread with Jam", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Milk, Tea, Coffee & Boost", "course": "beverage", "diet": "veg", "allergens": ["dairy"] }
+        ],
+        "dinner": []
+      }
+    },
+    {
+      "cycleDay": 7,
+      "sourceDate": "2026-11-09",
+      "weekday": "Monday",
+      "weekdayIndex": 1,
+      "week": 1,
+      "specialEvent": null,
+      "slots": {
+        "breakfast": [
+          { "name": "Millet Khichdi", "raw": "Millet Kichidi", "course": "main", "diet": "veg" },
+          { "name": "Idly", "course": "main", "diet": "veg" },
+          { "name": "Peanut Chutney / Sambar", "course": "condiment", "diet": "veg", "allergens": ["peanuts"] },
+          { "name": "Ragi Malt", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Boiled Egg", "course": "egg", "diet": "nonveg", "containsEgg": true, "qty": 2, "unit": "pcs", "allergens": ["eggs"] },
+          { "name": "Banana", "course": "fruit", "diet": "veg", "qty": 1, "unit": "pc" },
+          { "name": "Bread / Jam & Butter", "course": "bread", "diet": "veg", "allergens": ["gluten", "dairy"] },
+          { "name": "Corn Flakes", "course": "cereal", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Milk", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Tea & Coffee", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Boost", "course": "beverage", "diet": "veg", "allergens": ["dairy", "gluten"] }
+        ],
+        "lunch": [
+          { "name": "Baoli Handi", "course": "curry", "diet": "veg" },
+          { "name": "Gobi Muttar Masala", "modifier": "Dry", "course": "side", "diet": "veg", "highlighted": true },
+          { "name": "Pudina Rice", "course": "rice", "diet": "veg" },
+          { "name": "Chapati", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Sambar", "course": "dal", "diet": "veg" },
+          { "name": "Steamed Rice", "course": "rice", "diet": "veg" },
+          { "name": "Salad (Carrot & Cucumber)", "course": "salad", "diet": "veg" },
+          { "name": "Plain Curd", "course": "curd", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Fryums (Triangle Shape)", "course": "papad", "diet": "veg" },
+          { "name": "Tomato Pachadi", "modifier": "Spicy", "course": "pickle", "diet": "veg" }
+        ],
+        "hitea": [
+          { "name": "Pani Puri", "course": "snack", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Corn Flakes", "course": "cereal", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Rusk", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Milk, Tea, Coffee & Boost", "course": "beverage", "diet": "veg", "allergens": ["dairy"] }
+        ],
+        "dinner": [
+          { "name": "Kothimeera Vankaya Kura", "course": "curry", "diet": "veg" },
+          { "name": "Aloo 65", "course": "side", "diet": "veg", "highlighted": true },
+          { "name": "Dosakaya Pappu", "raw": "Doskaya Pappu", "course": "dal", "diet": "veg" },
+          { "name": "Chapati", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Steamed Rice", "course": "rice", "diet": "veg" },
+          { "name": "Tamarind Rasam", "course": "side", "diet": "veg" },
+          { "name": "Curd", "course": "curd", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Pickle", "course": "pickle", "diet": "veg" },
+          { "name": "Rice Kheer", "course": "dessert", "diet": "veg", "allergens": ["dairy"] }
+        ]
+      }
+    },
+    {
+      "cycleDay": 8,
+      "sourceDate": "2026-11-10",
+      "weekday": "Tuesday",
+      "weekdayIndex": 2,
+      "week": 2,
+      "specialEvent": null,
+      "slots": {
+        "breakfast": [
+          { "name": "Pongal", "course": "main", "diet": "veg" },
+          { "name": "Medu Wada", "course": "main", "diet": "veg" },
+          { "name": "Peanut Chutney / Sambar", "course": "condiment", "diet": "veg", "allergens": ["peanuts"] },
+          { "name": "Oat Malt", "course": "beverage", "diet": "veg", "allergens": ["gluten", "dairy"] },
+          { "name": "Boiled Egg", "course": "egg", "diet": "nonveg", "containsEgg": true, "qty": 2, "unit": "pcs", "allergens": ["eggs"] },
+          { "name": "Banana", "course": "fruit", "diet": "veg", "qty": 1, "unit": "pc" },
+          { "name": "Bread / Jam & Butter", "course": "bread", "diet": "veg", "allergens": ["gluten", "dairy"] },
+          { "name": "Wheat Flakes", "course": "cereal", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Milk", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Tea & Coffee", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Boost", "course": "beverage", "diet": "veg", "allergens": ["dairy", "gluten"] }
+        ],
+        "lunch": [
+          { "name": "Kabuli Channa Masala", "course": "curry", "diet": "veg" },
+          { "name": "Carrot Beans Poriyal", "course": "side", "diet": "veg" },
+          { "name": "Corn Pulao", "course": "rice", "diet": "veg" },
+          { "name": "Chapati", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Akukura Pappu", "course": "dal", "diet": "veg" },
+          { "name": "Steamed Rice", "course": "rice", "diet": "veg" },
+          { "name": "Salad (Beetroot & Cucumber)", "course": "salad", "diet": "veg" },
+          { "name": "Plain Curd", "course": "curd", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Mango Pickle", "course": "pickle", "diet": "veg" }
+        ],
+        "hitea": [
+          { "name": "Noodles", "course": "snack", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Corn Flakes", "course": "cereal", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Bread with Jam", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Milk, Tea, Coffee & Boost", "course": "beverage", "diet": "veg", "allergens": ["dairy"] }
+        ],
+        "dinner": [
+          { "name": "Egg Roast", "course": "curry", "diet": "nonveg", "containsEgg": true, "fontRed": true, "allergens": ["eggs"] },
+          { "name": "Soya Bean Masala", "course": "curry", "diet": "veg", "highlighted": true, "allergens": ["soy"] },
+          { "name": "Yellow Dal Tadka", "course": "dal", "diet": "veg" },
+          { "name": "Chapati", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Steamed Rice", "course": "rice", "diet": "veg" },
+          { "name": "Vamu Charu", "course": "side", "diet": "veg" },
+          { "name": "Lacha Onion", "course": "salad", "diet": "veg" },
+          { "name": "Curd", "course": "curd", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Pickle", "course": "pickle", "diet": "veg" },
+          { "name": "Besan Burfi", "course": "dessert", "diet": "veg", "highlighted": true, "allergens": ["dairy"] }
+        ]
+      }
+    },
+    {
+      "cycleDay": 9,
+      "sourceDate": "2026-11-11",
+      "weekday": "Wednesday",
+      "weekdayIndex": 3,
+      "week": 2,
+      "specialEvent": null,
+      "slots": {
+        "breakfast": [
+          { "name": "Tomato Bath", "course": "main", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Set Dosa", "course": "main", "diet": "veg" },
+          { "name": "Peanut Chutney / Sambar", "course": "condiment", "diet": "veg", "allergens": ["peanuts"] },
+          { "name": "Ragi Malt", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Boiled Egg", "course": "egg", "diet": "nonveg", "containsEgg": true, "qty": 2, "unit": "pcs", "allergens": ["eggs"] },
+          { "name": "Banana", "course": "fruit", "diet": "veg", "qty": 1, "unit": "pc" },
+          { "name": "Bread / Jam & Butter", "course": "bread", "diet": "veg", "allergens": ["gluten", "dairy"] },
+          { "name": "Chocos (In Bowl)", "course": "cereal", "diet": "veg", "allergens": ["gluten", "dairy"] },
+          { "name": "Milk", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Tea & Coffee", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Boost", "course": "beverage", "diet": "veg", "allergens": ["dairy", "gluten"] }
+        ],
+        "lunch": [
+          { "name": "Vankai Batani Tomato Kura", "course": "curry", "diet": "veg" },
+          { "name": "Raw Banana Vepudu", "course": "side", "diet": "veg", "highlighted": true },
+          { "name": "Jeera Pulao", "raw": "Jeera Pualo", "course": "rice", "diet": "veg" },
+          { "name": "Chapati", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Sambar", "course": "dal", "diet": "veg" },
+          { "name": "Steamed Rice", "course": "rice", "diet": "veg" },
+          { "name": "Salad (Carrot & Cucumber)", "course": "salad", "diet": "veg" },
+          { "name": "Plain Curd", "course": "curd", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Boti", "course": "papad", "diet": "veg" },
+          { "name": "Tomato Pachadi", "modifier": "Spicy", "course": "pickle", "diet": "veg" },
+          { "name": "Sabhudana Broken Wheat Payasam", "course": "dessert", "diet": "veg", "allergens": ["dairy", "gluten"] }
+        ],
+        "hitea": [
+          { "name": "Masala Popcorn", "course": "snack", "diet": "veg" },
+          { "name": "Corn Flakes", "course": "cereal", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Rusk", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Milk, Tea, Coffee & Boost", "course": "beverage", "diet": "veg", "allergens": ["dairy"] }
+        ],
+        "dinner": [
+          { "name": "Chicken Lababdar", "course": "curry", "diet": "nonveg", "fontRed": true, "highlighted": true, "allergens": ["dairy", "tree_nuts"] },
+          { "name": "Paneer Lababdar", "course": "curry", "diet": "veg", "highlighted": true, "allergens": ["dairy", "tree_nuts"] },
+          { "name": "Sorakaya Pappu", "course": "dal", "diet": "veg" },
+          { "name": "Malabar Paratha", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Steamed Rice", "course": "rice", "diet": "veg" },
+          { "name": "Pappu Rasam", "course": "side", "diet": "veg" },
+          { "name": "Lacha Onion", "course": "salad", "diet": "veg" },
+          { "name": "Curd", "course": "curd", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Pickle", "course": "pickle", "diet": "veg" }
+        ]
+      }
+    },
+    {
+      "cycleDay": 10,
+      "sourceDate": "2026-11-12",
+      "weekday": "Thursday",
+      "weekdayIndex": 4,
+      "week": 2,
+      "specialEvent": null,
+      "slots": {
+        "breakfast": [
+          { "name": "Bisibella Bath with Mixture", "course": "main", "diet": "veg" },
+          { "name": "Mysore Bonda", "course": "main", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Peanut Chutney / Sambar", "course": "condiment", "diet": "veg", "allergens": ["peanuts"] },
+          { "name": "Oat Malt", "course": "beverage", "diet": "veg", "allergens": ["gluten", "dairy"] },
+          { "name": "Boiled Egg", "course": "egg", "diet": "nonveg", "containsEgg": true, "qty": 2, "unit": "pcs", "allergens": ["eggs"] },
+          { "name": "Banana", "course": "fruit", "diet": "veg", "qty": 1, "unit": "pc" },
+          { "name": "Bread / Jam & Butter", "course": "bread", "diet": "veg", "allergens": ["gluten", "dairy"] },
+          { "name": "Corn Flakes", "course": "cereal", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Milk", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Tea & Coffee", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Boost", "course": "beverage", "diet": "veg", "allergens": ["dairy", "gluten"] }
+        ],
+        "lunch": [
+          { "name": "Subz Diwani Handi", "course": "curry", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Aloo Bitter Gourd Masala", "modifier": "Dry", "course": "side", "diet": "veg", "highlighted": true },
+          { "name": "Coconut Rice", "course": "rice", "diet": "veg" },
+          { "name": "Chapati", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Beerakaya Pappu", "course": "dal", "diet": "veg" },
+          { "name": "Steamed Rice", "course": "rice", "diet": "veg" },
+          { "name": "Salad (Beetroot & Cucumber)", "course": "salad", "diet": "veg" },
+          { "name": "Plain Curd", "course": "curd", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Gongura Pickle", "course": "pickle", "diet": "veg" }
+        ],
+        "hitea": [
+          { "name": "Onion Pakoda", "course": "snack", "diet": "veg", "highlighted": true },
+          { "name": "Corn Flakes", "course": "cereal", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Bread with Jam", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Milk, Tea, Coffee & Boost", "course": "beverage", "diet": "veg", "allergens": ["dairy"] }
+        ],
+        "dinner": [
+          { "name": "Dum Aloo Kashmiri", "course": "curry", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Tawa Vegetable", "modifier": "Dry", "course": "side", "diet": "veg" },
+          { "name": "Mudda Pappu", "course": "dal", "diet": "veg" },
+          { "name": "Chapati", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Steamed Rice", "course": "rice", "diet": "veg" },
+          { "name": "Rasam", "course": "side", "diet": "veg" },
+          { "name": "Curd", "course": "curd", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Pickle", "course": "pickle", "diet": "veg" },
+          { "name": "Rava Ladoo", "raw": "Ravva Ladoo", "course": "dessert", "diet": "veg", "highlighted": true, "allergens": ["gluten", "dairy"] }
+        ]
+      }
+    },
+    {
+      "cycleDay": 11,
+      "sourceDate": "2026-11-13",
+      "weekday": "Friday",
+      "weekdayIndex": 5,
+      "week": 2,
+      "specialEvent": null,
+      "slots": {
+        "breakfast": [
+          { "name": "Uggani with Mirchi Bajji", "raw": "Ugni with Mirchi Bajji", "course": "main", "diet": "veg" },
+          { "name": "Mini Pesarattu (Onion, Jeera, Green Chilli & Coriander)", "course": "main", "diet": "veg" },
+          { "name": "Peanut Chutney / Sambar", "course": "condiment", "diet": "veg", "allergens": ["peanuts"] },
+          { "name": "Ragi Malt", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Boiled Egg", "course": "egg", "diet": "nonveg", "containsEgg": true, "qty": 2, "unit": "pcs", "allergens": ["eggs"] },
+          { "name": "Banana", "course": "fruit", "diet": "veg", "qty": 1, "unit": "pc" },
+          { "name": "Bread / Jam & Butter", "course": "bread", "diet": "veg", "allergens": ["gluten", "dairy"] },
+          { "name": "Wheat Flakes", "course": "cereal", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Milk", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Tea & Coffee", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Boost", "course": "beverage", "diet": "veg", "allergens": ["dairy", "gluten"] }
+        ],
+        "lunch": [
+          { "name": "Lobiya Masala", "course": "curry", "diet": "veg" },
+          { "name": "Dondakaya Pakodi", "course": "side", "diet": "veg" },
+          { "name": "Vegetable Pulao", "course": "rice", "diet": "veg" },
+          { "name": "Sambar", "course": "dal", "diet": "veg" },
+          { "name": "Steamed Rice", "course": "rice", "diet": "veg" },
+          { "name": "Salad (Carrot & Cucumber)", "course": "salad", "diet": "veg" },
+          { "name": "Plain Curd", "course": "curd", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "South Indian Papad", "course": "papad", "diet": "veg" },
+          { "name": "Vankaya Pachadi", "course": "pickle", "diet": "veg" },
+          { "name": "Sweet Boondi", "course": "dessert", "diet": "veg" }
+        ],
+        "hitea": [
+          { "name": "Masala Bhel", "course": "snack", "diet": "veg" },
+          { "name": "Corn Flakes", "course": "cereal", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Rusk", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Cold Beverage", "course": "beverage", "diet": "veg" },
+          { "name": "Milk, Tea, Coffee & Boost", "course": "beverage", "diet": "veg", "allergens": ["dairy"] }
+        ],
+        "dinner": [
+          { "name": "Chicken Fried Rice", "modifier": "Red", "course": "rice", "diet": "nonveg", "fontRed": true, "highlighted": true, "allergens": ["soy"] },
+          { "name": "Gobi Fried Rice", "modifier": "Red", "course": "rice", "diet": "veg", "highlighted": true, "allergens": ["soy"] },
+          { "name": "Hot Garlic Sauce", "course": "condiment", "diet": "veg", "highlighted": true, "allergens": ["soy"] },
+          { "name": "Steamed Rice", "course": "rice", "diet": "veg" },
+          { "name": "Mixed Veg Raita", "course": "curd", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Tamarind Rasam", "course": "side", "diet": "veg" },
+          { "name": "Lacha Onion", "course": "salad", "diet": "veg" },
+          { "name": "Pickle", "course": "pickle", "diet": "veg" }
+        ]
+      }
+    },
+    {
+      "cycleDay": 12,
+      "sourceDate": "2026-11-14",
+      "weekday": "Saturday",
+      "weekdayIndex": 6,
+      "week": 2,
+      "specialEvent": null,
+      "slots": {
+        "breakfast": [
+          { "name": "Semiya Upma", "course": "main", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Dosa / Aloo Masala", "course": "main", "diet": "veg" },
+          { "name": "Peanut Chutney / Sambar", "course": "condiment", "diet": "veg", "allergens": ["peanuts"] },
+          { "name": "Oat Malt", "course": "beverage", "diet": "veg", "allergens": ["gluten", "dairy"] },
+          { "name": "Boiled Sweet Potato", "course": "snack", "diet": "veg", "highlighted": true, "vegSubstituteForEggSlot": true },
+          { "name": "Banana", "course": "fruit", "diet": "veg", "qty": 1, "unit": "pc" },
+          { "name": "Bread / Jam & Butter", "course": "bread", "diet": "veg", "allergens": ["gluten", "dairy"] },
+          { "name": "Choco Flakes (In Bowl)", "course": "cereal", "diet": "veg", "allergens": ["gluten", "dairy"] },
+          { "name": "Milk", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Tea & Coffee", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Boost", "course": "beverage", "diet": "veg", "allergens": ["dairy", "gluten"] }
+        ],
+        "lunch": [
+          { "name": "Veg Kolapuri", "course": "curry", "diet": "veg" },
+          { "name": "Potato Chips", "course": "side", "diet": "veg" },
+          { "name": "Lemon Rice", "course": "rice", "diet": "veg" },
+          { "name": "Chapati", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Dal Tadka", "course": "dal", "diet": "veg" },
+          { "name": "Paachi Pulusu", "course": "side", "diet": "veg" },
+          { "name": "Steamed Rice", "course": "rice", "diet": "veg" },
+          { "name": "Salad (Beetroot & Cucumber)", "course": "salad", "diet": "veg" },
+          { "name": "Plain Curd", "course": "curd", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Tomato Pickle", "course": "pickle", "diet": "veg" }
+        ],
+        "hitea": [
+          { "name": "Boiled Peanut Masala", "course": "snack", "diet": "veg", "allergens": ["peanuts"] },
+          { "name": "Corn Flakes", "course": "cereal", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Bread with Jam", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Milk, Tea, Coffee & Boost", "course": "beverage", "diet": "veg", "allergens": ["dairy"] }
+        ],
+        "dinner": [
+          { "name": "Plain Idly", "course": "main", "diet": "veg" },
+          { "name": "Vegetable Khichadi", "course": "main", "diet": "veg" },
+          { "name": "Peanut Chutney / Sambar", "course": "condiment", "diet": "veg", "allergens": ["peanuts"] },
+          { "name": "Steamed Rice", "course": "rice", "diet": "veg" },
+          { "name": "Curd", "course": "curd", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Lemon Pickle", "course": "pickle", "diet": "veg" },
+          { "name": "Beetroot Kheer", "course": "dessert", "diet": "veg", "highlighted": true, "allergens": ["dairy"] }
+        ]
+      }
+    },
+    {
+      "cycleDay": 13,
+      "sourceDate": "2026-11-15",
+      "weekday": "Sunday",
+      "weekdayIndex": 0,
+      "week": 2,
+      "specialEvent": null,
+      "slots": {
+        "breakfast": [
+          { "name": "Broken Wheat Upma", "course": "main", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Malabar Paratha", "course": "main", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Aloo Channa Curry / Peanut Chutney", "course": "condiment", "diet": "veg", "allergens": ["peanuts"] },
+          { "name": "Ragi Malt", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Boiled Egg", "course": "egg", "diet": "nonveg", "containsEgg": true, "qty": 2, "unit": "pcs", "highlighted": true, "allergens": ["eggs"] },
+          { "name": "Banana", "course": "fruit", "diet": "veg", "qty": 1, "unit": "pc" },
+          { "name": "Bread / Jam & Butter", "course": "bread", "diet": "veg", "allergens": ["gluten", "dairy"] },
+          { "name": "Corn Flakes", "course": "cereal", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Milk", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Tea & Coffee", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Boost", "course": "beverage", "diet": "veg", "allergens": ["dairy", "gluten"] }
+        ],
+        "lunch": [
+          { "name": "Chicken Fry Piece Biryani with Basmati Rice", "course": "rice", "diet": "nonveg", "fontRed": true },
+          { "name": "Mushroom Biryani with Basmati Rice", "course": "rice", "diet": "veg" },
+          { "name": "Mirchi Ka Salan", "course": "curry", "diet": "veg", "allergens": ["peanuts"] },
+          { "name": "Sambar", "course": "dal", "diet": "veg" },
+          { "name": "Steamed Rice", "course": "rice", "diet": "veg" },
+          { "name": "Onion Salad", "course": "salad", "diet": "veg" },
+          { "name": "Raita", "raw": "Raitha", "course": "curd", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Mango Pickle", "course": "pickle", "diet": "veg" },
+          { "name": "Ice Cream", "course": "dessert", "diet": "veg", "qty": 1, "unit": "pc", "allergens": ["dairy"] }
+        ],
+        "hitea": [
+          { "name": "Veg Puff", "course": "snack", "diet": "veg", "highlighted": true, "allergens": ["gluten"] },
+          { "name": "Corn Flakes", "course": "cereal", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Rusk", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Milk, Tea, Coffee & Boost", "course": "beverage", "diet": "veg", "allergens": ["dairy"] }
+        ],
+        "dinner": [
+          { "name": "Kadi Pakoda", "course": "curry", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Bhindi Vepudu (Home Style)", "course": "side", "diet": "veg" },
+          { "name": "Akukura Pappu", "course": "dal", "diet": "veg" },
+          { "name": "Chapati", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Steamed Rice", "course": "rice", "diet": "veg" },
+          { "name": "Curd Rice", "course": "curd", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Pepper Rasam", "course": "side", "diet": "veg" },
+          { "name": "Pickle", "course": "pickle", "diet": "veg" }
+        ]
+      }
+    },
+    {
+      "cycleDay": 14,
+      "sourceDate": "2026-11-16",
+      "weekday": "Monday",
+      "weekdayIndex": 1,
+      "week": 2,
+      "specialEvent": null,
+      "slots": {
+        "breakfast": [
+          { "name": "Tomato Rice", "course": "main", "diet": "veg" },
+          { "name": "Ragi Idly", "course": "main", "diet": "veg" },
+          { "name": "Peanut Chutney / Sambar", "course": "condiment", "diet": "veg", "allergens": ["peanuts"] },
+          { "name": "Oat Malt", "course": "beverage", "diet": "veg", "allergens": ["gluten", "dairy"] },
+          { "name": "Boiled Egg", "course": "egg", "diet": "nonveg", "containsEgg": true, "qty": 2, "unit": "pcs", "allergens": ["eggs"] },
+          { "name": "Banana", "course": "fruit", "diet": "veg", "qty": 1, "unit": "pc" },
+          { "name": "Bread / Jam & Butter", "course": "bread", "diet": "veg", "allergens": ["gluten", "dairy"] },
+          { "name": "Wheat Flakes", "course": "cereal", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Milk", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Tea & Coffee", "course": "beverage", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Boost", "course": "beverage", "diet": "veg", "allergens": ["dairy", "gluten"] }
+        ],
+        "lunch": [
+          { "name": "Lauki Channa Dal Curry", "course": "curry", "diet": "veg" },
+          { "name": "Potato Peanut Fry", "course": "side", "diet": "veg", "allergens": ["peanuts"] },
+          { "name": "Pudina Rice", "course": "rice", "diet": "veg" },
+          { "name": "Chapati", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Sambar", "course": "dal", "diet": "veg" },
+          { "name": "Steamed Rice", "course": "rice", "diet": "veg" },
+          { "name": "Salad (Carrot & Cucumber)", "course": "salad", "diet": "veg" },
+          { "name": "Plain Curd", "course": "curd", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Fryums (Triangle Shape)", "course": "papad", "diet": "veg" },
+          { "name": "Beerakaya Pachadi", "modifier": "Spicy", "course": "pickle", "diet": "veg" }
+        ],
+        "hitea": [
+          { "name": "Black Channa Tallimpu", "course": "snack", "diet": "veg" },
+          { "name": "Corn Flakes", "course": "cereal", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Bread with Jam", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Milk, Tea, Coffee & Boost", "course": "beverage", "diet": "veg", "allergens": ["dairy"] }
+        ],
+        "dinner": [
+          { "name": "Rajma Masala", "course": "curry", "diet": "veg" },
+          { "name": "Vankaya Fry", "course": "side", "diet": "veg" },
+          { "name": "Dosakaya Pappu", "course": "dal", "diet": "veg" },
+          { "name": "Chapati", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+          { "name": "Steamed Rice", "course": "rice", "diet": "veg" },
+          { "name": "Curd", "course": "curd", "diet": "veg", "allergens": ["dairy"] },
+          { "name": "Tomato Rasam", "course": "side", "diet": "veg" },
+          { "name": "Pickle", "course": "pickle", "diet": "veg" },
+          { "name": "Moong Dal Payasam", "course": "dessert", "diet": "veg", "allergens": ["dairy"] }
+        ]
+      }
+    }
+  ],
+  "fallbackDiwaliDinner": [
+    { "name": "Dal Tadka", "course": "dal", "diet": "veg" },
+    { "name": "Mixed Veg Curry", "course": "curry", "diet": "veg" },
+    { "name": "Chapati", "course": "bread", "diet": "veg", "allergens": ["gluten"] },
+    { "name": "Steamed Rice", "course": "rice", "diet": "veg" },
+    { "name": "Plain Curd", "course": "curd", "diet": "veg", "allergens": ["dairy"] },
+    { "name": "Cucumber & Beetroot Salad", "course": "salad", "diet": "veg" }
+  ],
+  "reviewReport": {
+    "specialEvents": [
+      { "sourceDate": "2026-11-08", "weekday": "Sunday", "slot": "dinner", "event": "Diwali Menu", "handling": "Replaced with balanced vegetarian fallback dinner" }
+    ],
+    "ambiguousDiet": [
+      { "name": "Nilagiri Korma", "sourceDate": "2026-11-05", "slot": "dinner", "defaultedTo": "veg", "note": "Black font in PDF; confirm whether recipe is vegetarian." }
+    ],
+    "vegEggSlotSubstitutes": [
+      { "sourceDate": "2026-11-07", "weekday": "Saturday", "dish": "Boiled Sweet Corn" },
+      { "sourceDate": "2026-11-14", "weekday": "Saturday", "dish": "Boiled Sweet Potato" }
+    ]
+  }
+}

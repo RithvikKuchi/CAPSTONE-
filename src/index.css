@@ -1,0 +1,100 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --nc-bg: #FAF7F0;
+  --nc-card: #FFFFFF;
+  --nc-surface-subtle: #F3EFE4;
+  --nc-primary: #2E6B43;
+  --nc-primary-hover: #245735;
+  --nc-primary-text: #FFFFFF;
+  --nc-mint: #DCEFE0;
+  --nc-mint-text: #1B4B2C;
+  --nc-coral: #F26B4F;
+  --nc-amber: #F2B84B;
+  --nc-text: #12301F;
+  --nc-muted: #5B6B60;
+  --nc-border: #E6E1D6;
+  --nc-ring-track: #ECE7DA;
+  --nc-shadow: 0 2px 12px -2px rgba(18, 48, 31, 0.06), 0 1px 3px rgba(18, 48, 31, 0.04);
+  --nc-shadow-lg: 0 10px 30px -8px rgba(18, 48, 31, 0.12), 0 2px 8px rgba(18, 48, 31, 0.04);
+}
+
+.dark {
+  --nc-bg: #0E1712;
+  --nc-card: #16231B;
+  --nc-surface-subtle: #1C2D23;
+  --nc-primary: #5BBF7D;
+  --nc-primary-hover: #6FCF8F;
+  --nc-primary-text: #0A140E;
+  --nc-mint: #1F3A2A;
+  --nc-mint-text: #B8E7C8;
+  --nc-coral: #FF8A70;
+  --nc-amber: #F5C65C;
+  --nc-text: #E8F2EA;
+  --nc-muted: #9DB0A3;
+  --nc-border: #25362C;
+  --nc-ring-track: #223228;
+  --nc-shadow: 0 2px 12px -2px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.25);
+  --nc-shadow-lg: 0 12px 32px -8px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+html {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Noto Sans Kannada', 'Noto Sans Telugu', 'Noto Sans Tamil', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+  background-color: var(--nc-bg);
+  color: var(--nc-text);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--nc-bg);
+  color: var(--nc-text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.font-mono-num {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.nc-card {
+  background-color: var(--nc-card);
+  border: 1px solid var(--nc-border);
+  box-shadow: var(--nc-shadow);
+  border-radius: 20px;
+}
+
+.nc-card-lg {
+  background-color: var(--nc-card);
+  border: 1px solid var(--nc-border);
+  box-shadow: var(--nc-shadow-lg);
+  border-radius: 24px;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--nc-border);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--nc-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

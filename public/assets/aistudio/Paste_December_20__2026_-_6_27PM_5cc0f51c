@@ -1,0 +1,358 @@
+# NutriCare AI — Feature Upgrade Master Prompt
+
+**How to use:** open your coding agent (Claude Code, Cursor, Windsurf, etc.) at the root of the existing NutriCare AI repo, attach the two source files, and paste everything below the line.
+
+- `Adobe_Scan_20_Dec_2026_1.pdf` — handwritten requirements #1–#21 plus reference screenshots
+- `NBH_Student_Dining_Menu_03rd-16th_Nov_2026.xlsx` — 14-day dining menu used for the diet timetable (#12)
+
+=== PROMPT STARTS BELOW ===
+
+---
+
+## 0. Role, goal, source of truth
+
+You are a senior full-stack engineer upgrading **NutriCare AI**, an existing and working personalised-nutrition app ("Personalized healthcare nutrition, all in one place"). From the reference screenshots it currently has:
+
+- Login / sign-up with email + password. Sign-up already asks the care category (General, Pregnancy, Infant, Senior 60+). A demo account (`demo@nutricare.ai`) with a "Fill demo credentials" button exists.
+- Sidebar: Home Dashboard · AI Food Scanner · Meal Planner · Health Reports · AI Coach (chatbot) · Settings & Privacy, plus a **Care Accounts** group: Pregnancy Care · Infant Care · Senior Care.
+- Header: global search, language chip ("English"), notification bell, user chip.
+- An **Add Care Account** dialog: Account type (General / Pregnancy / Infant / Senior 60+), Display name, Create Account.
+- A Meal Planner ranked by an XGBoost model, with SHAP explanations.
+- A Senior Care page with a "7-Day Average Senior Nutrition Target (%)" bar chart and three cards below it (green / amber / red headings).
+
+**Goal:** implement the 21 change requests in §4, plus the diet-timetable data work in §4 Phase 7 and Appendix A, without regressing anything that works today.
+
+**Source of truth:** the attached scan is the original requirement list. Numbering **#1–#21** follows the notes. The second item numbered 18 ("keep account delete option in User Health profile") is struck out in the scan and is **cancelled**. If this prompt and the scan disagree, follow the scan and report the conflict.
+
+**Project facts** (fill in if you know them; otherwise detect them in Phase 0):
+Frontend: ____ · Backend/DB: ____ · Auth: ____ · LLM/chat provider: ____ · Email provider: ____ · Delivery (web/PWA/native wrapper): ____ · Test/build commands: ____
+
+---
+
+## 1. Working agreement
+
+1. **Phase 0 is read-only.** Audit the repo and write `docs/upgrade/00-audit.md`: stack, folder map, auth model, DB schema, current i18n status, chatbot and scanner pipelines, and for each of the 21 items the exact files/components involved plus anything that blocks or contradicts it. No code edits until this exists.
+2. **Don't stop to ask about ambiguities.** Apply the defaults in §2, log them, and continue. Stop and ask only for: (a) destructive or irreversible data operations, (b) a missing credential you cannot mock, (c) a requirement that cannot be met as written (explain why and propose an alternative).
+3. **Surgical changes.** Reuse the existing components, dark-green design tokens, chart library, state management and API conventions. No redesign, no unrelated refactors. Any new dependency needs a one-line justification in the final report.
+4. **Follow the phase order in §3.** Commit per phase, tests green before moving on. Database migrations must be additive and reversible, and must backfill existing users (including the demo account).
+5. **No hard-coded UI text from Phase 2 onward.** Every new user-visible string goes through the i18n layer.
+6. **Security and privacy.** Health data is sensitive. Enforce every new rule server-side (hiding a button is never enough). Rate-limit auth endpoints. Use generic error messages that never reveal whether an ID or email exists. No secrets in code. Follow Indian data-protection requirements (DPDP Act 2023: consent, purpose limitation, children's data via parent/guardian) and flag anything needing legal review.
+7. **Health-content safety.** Output is educational guidance, not diagnosis. Clinical reference data (vaccine schedule, lab reference ranges, pregnancy/infant/senior requirements) lives in versioned data files that cite their source and carry a `needs_clinician_review` flag. Never invent clinical numbers in code.
+8. **Keep the app runnable after every phase.** The demo login must keep working throughout.
+
+---
+
+## 2. Decision log — defaults for ambiguous notes
+
+Apply these unless the user overrides them. List every one in the final report.
+
+| ID | What the notes leave open | Default to implement |
+|---|---|---|
+| D1 | #7 says remove "the text", but screenshot 7 shows a whole "Why Brown Rice Poha Idli?" SHAP modal | Remove the entire SHAP attribution panel, its entry point, and every user-facing "SHAP"/"XGBoost" mention. Keep the ranking model. |
+| D2 | #21 "Unique ID (*) symbol mandatory" | The Unique ID field is **required**, marked with a red `*`. (A literal `*` inside the ID would contradict the #16 pattern.) |
+| D3 | #13 removes "Vegetarian focus" while #12 needs veg / non-veg | Keep exactly one `dietary_preference` field (veg / non-veg) in Health Profile. Remove only the "High protein" and "Vegetarian focus" goal options. If they turn out to be the same field, stop and report. |
+| D4 | #6 "notification on mobile" | A push notification that a reset was requested. The reset link goes by email only, never in the push. (SMS would need a phone number the app may not collect.) |
+| D5 | #20 "ask unnecessary, don't keep by default" | Coach asks "Did you eat this?" only for junk-flagged items, once per scan, and not at all if the user already logged the item. No pre-selected answer; nothing is logged unless the user says Yes. |
+| D6 | #21 what a view-only viewer may see | Viewer sees the linked person's dashboard and care page, read-only — not her uploaded lab reports, raw lab values or settings. Safeguards: owner is notified on link, owner can revoke, viewer can unlink. |
+| D7 | #12 how the xlsx is used | It is the layout template and candidate-dish pool for the veg / non-veg timetable, treated as a repeating 14-day cycle (its dates, 3–16 Nov 2026, are already past). |
+| D8 | #12 for Infant accounts | The dining menu does not apply. Infant nutrition is driven by the feeding log in #8. |
+| D9 | #16 ID rules | 4 characters, `^[a-zA-Z1-9]{4}$` (no zero), case-sensitive, immutable. Issued only to accounts that can log in, not to managed care profiles. |
+| D10 | #18 removing Search | Remove only the Search mode from the scanner page. Keep the food database and search API (other modules use them). Report that the scanner no longer offers manual search. |
+| D11 | Page-3 header "★★★★ pop up. Pictures – Menu" is unclear | Treated "Pictures" as the screenshots, "Menu" as the xlsx, stars as emphasis. Flag in the report. |
+| D12 | Struck-out account-delete item | Do not add or move it. Leave any existing account-deletion path exactly as it is. |
+| D13 | #5 exclusion rule | Add Care Account hides the category chosen at sign-up (General user sees Pregnancy / Infant / Senior 60+). |
+
+---
+
+## 3. Phase order
+
+| Phase | Scope | Items |
+|---|---|---|
+| 0 | Read-only audit | all |
+| 1 | Removals | #7, #9, #13, lab-trend chart, switch-account control |
+| 2 | i18n scaffolding | foundation of #3 / #15 |
+| 3 | Identity & profile | #16, #5, #1, #17, #4 |
+| 4 | Notifications | #2 |
+| 5 | Linked accounts & password recovery | #21, #6 |
+| 6 | Scanner & Coach | #18, #10, #19, #20 |
+| 7 | **Diet engine & timetable (top priority)** | #12 |
+| 8 | Health reports & infant profile | #11, #8 |
+| 9 | Languages & voice completion | #3, #15, #14 |
+| 10 | Hardening & final report | all |
+
+---
+
+## 4. Requirements
+
+Each item gives the original note (lightly cleaned), what to build, and acceptance checks. Write automated tests wherever practical.
+
+### Phase 1 — Removals
+
+**#7 Remove SHAP text.** *"Remove the text on dashboard which is displaying 'SHAP in Meal planner'."* (Screenshot 7.)
+- Per D1: delete the SHAP panel/modal, its "Why this meal?" entry point, and all user-facing "SHAP" / "XGBoost" strings (components, locale files, tooltips, in-app help). Leave the ranker and its API untouched.
+- Accept: a repo search for `shap|xgboost` over UI and locale files returns nothing; Meal Planner ranks exactly as before; no dead buttons.
+
+**#9 Remove AR Measure completely.** *"Remove AR Measure feature completely from app, make sure do not include in any aspect of app and in AI Food Scanner also."*
+- Delete it everywhere: nav items, routes, pages, components, hooks, camera/AR/WebXR/ARCore/ARKit code, assets, feature flags, analytics events, locale strings, tests, docs, and permissions that exist only for AR.
+- In the AI Food Scanner remove any AR-based measuring. Keep the manual portion slider, the Meal selector and "Confirm & Log Food".
+- Don't drop columns holding historic AR data without a reversible migration. Stop writing to them and list them in the report.
+- Accept: a repo-wide search for `\bAR\b`, "AR Measure", "augmented", "WebXR", "ARCore", "ARKit" finds no live reference; build passes; scanner works.
+
+**#13 Remove "High protein" and "Vegetarian focus" from Health profile.**
+- Remove both options (UI, validation, API fields, defaults, locale strings) wherever Health Profile appears, including the Infant and Senior variants. Respect D3.
+- Accept: neither option appears anywhere; saving a profile still works; `dietary_preference` still exists.
+
+**Lab-trend chart.** Screenshot 7 shows the **"Verified Lab Value Trends"** line chart (with a monthly dropdown) marked *"remove it"*.
+- Remove the component and its now-unused data fetch. Do not recreate it; #11 provides the replacement.
+
+**Switch-account control (part of #21).** *"Remove switch account while using three cares (Senior, Infant, Pregnant)."*
+- Remove any switch-account control inside Pregnancy Care, Infant Care and Senior Care. The green pill button at the top-right of the Senior Care header in screenshot 21 is probably it — confirm in code.
+- Accept: no switcher in any of the three views; the sidebar Care Accounts list still navigates between them.
+
+### Phase 2 — i18n scaffolding (foundation of #3 / #15)
+
+Build this now so every later phase ships localizable. Translation completion and voice come in Phase 9.
+- Adopt or extend an i18n library that fits the stack (i18next, FormatJS, or the framework's native one): per-language files, ICU plurals, `Intl` for dates, numbers and units.
+- Extract existing hard-coded strings into keys. Add a lint rule or CI check that fails on new literal UI strings.
+- Create a language registry (code, native name, English name, script, direction) for English + the 22 scheduled languages (Appendix B).
+- Persist the preferred language on the user profile (server) with a local fallback for logged-out screens. Default to the browser language if supported, else English. Switching applies instantly without reload and sets `<html lang dir>`.
+- Upgrade the header "English" chip into a full language picker showing native names. Login, sign-up and forgot-password screens must be localizable too.
+
+### Phase 3 — Identity & profile
+
+**#16 Unique ID.** *"Unique ID four digits for every login user, include Regex pattern like [a-z, A-Z, 1-9]. Keep Unique ID (or) Email id in sign in."* (Screenshot 16.)
+- Every user who can log in gets a Unique ID per D9, generated server-side with a CSPRNG, unique-indexed, retried on collision. A migration backfills all existing users including the demo account.
+- The sign-in field becomes **"Unique ID or Email"** (localized): contains `@` → email; matches the ID regex → ID; otherwise a validation error. "Fill demo credentials" keeps working.
+- Show the ID in the Profile menu and My Account with a copy button, in a monospace font.
+- Harden: rate-limit and temporarily lock out per ID/email/IP, and return one generic "Invalid credentials" message. The ID space is only ~13.8 million, so treat the ID as an identifier, never a secret.
+- Accept: tests for the regex and generator; login works by ID and by email; wrong ID and wrong password are indistinguishable to the caller.
+
+**#5 Add Care Account category exclusion.** *"Sign-up and login already asked the categories (General, Pregnant, Seniors 60+, Infant). If they select a category it should not reflect again in Add Account. E.g. General in login / profile dashboard must be shown."* (Screenshot 5.)
+- Per D13, the Add Care Account dialog lists only categories other than the sign-up one. The user's own category stays visible in the profile and dashboard.
+- Leave sign-up, login and the existing create-profile form otherwise unchanged ("don't change it").
+- Accept: one test per category; existing care accounts unaffected.
+
+**#1 Profile section, top right.** *"Add profile section in top right."*
+- Turn the header user chip into a Profile menu: avatar or initials, display name, category badge, Unique ID, then links to My Account, Health Profile (#4), Care Accounts, Language, Notifications, Settings & Privacy, Sign out. Keyboard- and screen-reader-accessible; works at mobile width. If a chip already exists, extend it rather than adding a second one.
+
+**#17 Profile picture.** *"Give option to add profile picture in My account."*
+- In My Account: upload, preview/crop, replace, remove. Accept JPEG/PNG/WebP up to 5 MB. Validate on the server (type by content), strip EXIF, resize to ≤512 px, store via the app's existing file storage. Initials as fallback. Show it in the header, the profile menu and linked-account cards. Localized error messages.
+
+**#4 Move Health Profile into User Profile.** *"Remove Health profile from Dashboard and include its whole content in user profile. Keep Add Account — don't change it."*
+- Remove the Health Profile section from the Home Dashboard. Move all of its content (fields, validation, save logic, category-specific sections including #8) under Profile → Health Profile. Keep the data model and API so nothing is lost. Redirect old deep links.
+- Accept: dashboard has no Health Profile section; every previous field is editable from Profile; the Add Care Account create form behaves as before.
+
+### Phase 4 — Notifications
+
+**#2 Notifications pop-up.** *"Notifications pop up."*
+- The bell opens a popup panel (dropdown on desktop, bottom sheet on mobile): newest first, unread count, mark read / mark all read, clear, empty state; a click navigates to the relevant screen. Show a brief toast for live events while the app is open.
+- Persist per user in the DB with list and mark-read APIs. Use the existing realtime channel, or polling if none exists.
+- Push: Web Push/PWA or FCM, whichever matches how the app ships. Ask permission in context (after a relevant action, never on page load); support device registration and revoke; per-category toggles in Settings & Privacy (security notifications cannot be disabled).
+- Initial event set — only what the requested features imply: password reset requested / changed (#6); infant vaccine due soon / overdue (#8); a viewer linked / unlinked (#21); health report analysed and diet recommendation ready (#11).
+- Store notification text as **key + params** so the bell list re-renders when the language changes. Push and email text is generated in the recipient's language at send time.
+- Accept: events create notifications; unread count and mark-read persist across reloads; push dispatch is covered by a mock test.
+
+### Phase 5 — Linked accounts & password recovery
+
+**#21 View-only linked account.** *"Aarav is General and his wife is pregnant, so Aarav wants to see and track the dashboard of his wife. Make sure he can't edit any info — just a view option. In account adding he must be given Unique ID (*) mandatory; if it is there, accept with password needed. Ensure the ID and password given are correct."* (Screenshot 5, Add Care Account.)
+- Add a second option to the Add Care Account dialog: **"Link existing account (view-only)"**, beside the unchanged "Create care profile".
+- Fields: **Unique ID \*** (required, validated against the #16 regex) and **Password \*** (that person's password). The server verifies both in one check. On success it creates a scoped read-only link. On failure it shows a generic localized error. The endpoint is a password oracle, so rate-limit and lock out.
+- Never store or log the entered password, and never use it to start a session as the other user.
+- The linked person appears in the sidebar Care Accounts list under her care category and opens a read-only view of her dashboard and care page (scope per D6).
+- **Read-only is enforced server-side:** every write by a viewer session (POST/PUT/PATCH/DELETE — food logging, Coach actions that log, profile edits, settings) returns 403. The UI hides or disables all edit/add/log/delete controls and shows a "View only" badge.
+- Safeguards (D6): notify the owner when a link is created; the owner can list and revoke viewers in Profile → Privacy; the viewer can unlink. Block self-linking and duplicates.
+- Accept — the Aarav scenario as an end-to-end test: (1) create Aarav (General) and a Pregnancy user; (2) link with the correct ID + password → read-only dashboard appears; (3) wrong password, unknown ID, or empty ID → blocked with no hint which was wrong; (4) a direct API write as the viewer → 403; (5) the owner revokes → access ends immediately; (6) Aarav's Add dialog excludes General (#5).
+
+**#6 Forgot password: email + mobile notification.** *"Forgot password message, Email must be enabled and notification on mobile."* (Screenshot 16 shows the "Forgot password?" link.)
+- The form accepts Unique ID or Email and **always** shows the same localized confirmation ("If an account exists, we've sent instructions").
+- **Make email actually work end to end:** configure the transactional provider (SMTP/SES/Resend/etc.) through env vars and document them. Send a localized reset email with a single-use token that is hashed at rest and expires in ≤30 minutes. Document SPF/DKIM requirements. Use a local mail sink in dev/test. Security emails are sent regardless of notification preferences.
+- Mobile: per D4, push a "A password reset was requested for your NutriCare account" notification to the user's registered devices. The push never contains the link or token. If no device is registered, skip silently.
+- After a successful reset: invalidate existing sessions and tokens, then send an email and a push saying the password was changed.
+- Accept: integration test — request → email arrives in the sink → link works once → second use fails → login with the new password works → push dispatched (mock) → no account-existence leak.
+
+### Phase 6 — AI Food Scanner & AI Coach
+
+**#18 Scanner: Scan default, no Search.** *"If the user clicks Scan option in AI Food Scanner it defaults to Search option. Remove it and keep only Scan & Upload. If the user clicks AI Food Scanner, default show Scan option and enable it."* (Screenshot 18 shows the Scan / Upload / Search buttons and the catalogue-search view.)
+- Per D10, remove the Search mode (button and catalogue search grid). Keep exactly two modes: **Scan** and **Upload**.
+- Opening AI Food Scanner lands on **Scan, already active, camera starting**. Request permission. On denial or no camera, show a localized message and move the user to Upload. Release the camera when leaving the page or mode. Clicking Scan must never land in Search (the current bug).
+- Keep the result card, the manual portion slider, the Meal selector and "Confirm & Log Food".
+- Accept: deep-link and sidebar entry both open Scan; permission-denied path works; no Search UI remains; camera stream stops on exit.
+
+**#10 Junk Food Analyzer inside the AI Coach, with bar graph.** *"Include Junk food Analyzer in AI chatbot, and if user asks give answers about sugar & bad calories, give it in bar graph. Remove it as separate module on screen."* (The words "and good" are struck out — sugar and bad calories only.)
+- Expose the existing analyzer logic as a tool/function the chatbot calls. Do not duplicate or rewrite its logic.
+- When a user asks about junk food, sugar or "bad calories", the Coach answers in text **plus a bar graph**: bars for Sugar (g) and Bad calories (kcal) for the food(s) asked about. "Bad calories" uses the definition already in the analyzer — don't invent a new one. Chart labels, units, legend and tooltips are localized; include alt text and a "show as table" toggle.
+- Persist a "chart" message type so chat history re-renders the graph.
+- **Only after the above works**, remove the standalone module (nav item, route, page, dashboard card). Keep the logic.
+- Accept: asking "how much sugar is in a gulab jamun?" returns text and a two-bar chart; no separate Junk Food screen remains; chart survives a reload.
+
+**#19 Junk-food notice from the Coach.** *"If the food item is Junk food, tell the item is Junk food in AI Coach; add it with the existing junk-food feature."*
+- When Scan or Upload identifies an item the existing logic flags as junk, the Coach says so ("{food} is junk food — {sugar g / bad kcal}"). Non-junk items are unchanged.
+
+**#20 Ask before reflecting on the dashboard.** *"It asks the user whether he has eaten the food item; then it should reflect on his/her user dashboard. Ensure that, and ask only when necessary — don't keep by default."*
+- Per D5: for a junk-flagged item the Coach asks once, "Did you eat this?" with two unselected buttons. **Yes** → log to the active account's dashboard (calories, sugar, bad calories, junk counter if one exists) and confirm. **No** or dismiss → log nothing. Never auto-log; never re-ask for the same scan; skip the question if the user already logged the item with "Confirm & Log Food".
+- Accept: tests for Yes, No, dismiss and already-logged; the dashboard changes only on Yes.
+
+### Phase 7 — Diet engine & timetable (#12, top priority)
+
+*Original note: "Mainly most important thing: if the user selects the Dietary preference & Activity level, based on them recommend preferred diet. It'll give timetable based on it recommended diet for whole app (veg, non-veg)."*
+
+**12a. Menu ingestion.** Build `scripts/import_dining_menu.*` that reads the xlsx per **Appendix A** and writes normalized `dishes` and `menu_entries` (DB or JSON seed). It must be idempotent and re-runnable on a future file of the same layout (no admin UI). It also emits a review report: unmatched dishes, ambiguous veg/non-veg, special-event days, highlighted cells.
+
+**12b. Engine.** Extend the existing Meal Planner engine; do not rebuild or retrain it.
+- Inputs: `dietary_preference` (veg / non-veg), `activity_level` (use the app's existing options), care category, age/sex/height/weight, health-report tags (#11), and each category's existing prioritise/limit/avoid lists (e.g., the Pregnancy and Senior cards).
+- Energy target: use the existing target logic and scale it by activity level. If none exists, use Mifflin–St Jeor × PAL (1.2 / 1.375 / 1.55 / 1.725 / 1.9) mapped from the existing activity options, with constants in config. For Pregnancy and Senior, take requirements from ICMR-NIN tables stored as reviewed data files (see §1 rule 7).
+- Candidate pool: dishes from that day's menu entries (by cycle day), plus existing food-DB staples only where the menu has no option for a slot. Hard filters: diet (a veg plan excludes non-veg **and** egg dishes; a non-veg plan may include all), allergies, avoid lists. Soft signals: health tags and activity.
+- Ranking: reuse the existing ranker and slot-calorie logic.
+- Veg protein comes from the menu's own options (the menu already offers boiled sweet corn / sweet potato on the egg slot on Saturdays, plus dals, paneer, soya, curd, chickpea/rajma curries), not from invented dishes.
+- Output per day and slot (Breakfast, Lunch, Hi-Tea → map to the app's Snack slot, or add "Hi-Tea" if none, Dinner): dishes, portions, kcal, protein, plus day totals against targets. Infant accounts per D8.
+
+**12c. Timetable UI.** A "Timetable" tab in Meal Planner and a "Today's plan" card on the Dashboard.
+- Desktop: a grid mirroring the spreadsheet (days as columns, Breakfast / Lunch / Hi-Tea / Dinner as row blocks) with a 7-day / 14-day toggle. Mobile: swipeable day cards.
+- Every dish carries the standard green/red Indian veg / non-veg dot.
+
+**12d. Whole-app propagation.** *"For whole app (veg, non-veg)."*
+- `dietary_preference` and `activity_level` are the single source of truth. Changing either regenerates the plan, invalidates cached recommendations, and shows a short "Plan updated" toast.
+- Meal Planner, Dashboard recommendation, AI Coach suggestions and the timetable all read from the same service. **No module may suggest non-veg or egg to a veg user.**
+- Accept: (1) for a veg user, zero non-veg or egg dishes across all 14 days and across every suggestion endpoint; (2) for a non-veg user, the plan may include egg and chicken on the days the menu serves them and still meets nutrient targets; (3) moving from sedentary to very active raises the energy target; (4) the special-event day (Appendix A, point 2) falls back gracefully; (5) the mobile layout works; (6) the import script is idempotent.
+
+### Phase 8 — Health reports & Infant profile
+
+**#11 Health report analysis + diet on dashboard.** *"In Health report, analyze them and give bar graph analysis with colours. And recommend the diet in the dashboard based on health report."*
+- Reuse the existing report upload/extraction. In Health Reports, add an analysis view: a **colour-coded bar chart** per marker — green within range, amber borderline, red out of range — with a text label ("Low / Normal / High"), value and unit, and the reference range in the tooltip. Don't rely on colour alone (labels/icons for colour-blind users). This replaces the removed Verified Lab Value Trends chart.
+- Reference ranges: use the ranges printed on the report; otherwise a versioned, category-specific reference table flagged for clinician review. If no range exists, show the value with "No reference range" rather than guessing. Never apply adult ranges to Infant, Pregnancy or Senior accounts unless that category's table says so.
+- Dashboard "Recommended diet" card: derived from the latest analysed report + dietary preference + activity level through a rules table (marker status → dietary adjustment tags → fed into the #12 engine). Rule shapes, as examples only: high LDL → less saturated fat, more fibre; low haemoglobin → iron-rich foods with vitamin C; high fasting glucose → lower-GI choices. Show 3–5 plain-language points, a "See my timetable" link, and a "General guidance, not medical advice" note.
+- Analysing a new report regenerates the recommendation and raises a notification (#2).
+- Accept: sample reports render the correct colours; a missing range shows the "no range" state; the dashboard card changes when the report changes.
+
+**#8 Infant health profile.** *"In Infant health profile should contain vaccine scheduler, milk feedings, weight, length, sleep hours."* ("Diet recess" is struck out — do not add it.)
+- In Profile → Health Profile for Infant accounts (and the Infant Care page):
+  1. **Vaccine scheduler** — generated from date of birth using India's national immunisation schedule (UIP), stored as versioned data with `needs_clinician_review`. Statuses: upcoming / due / overdue / given. Mark as given with a date. Reminders through #2 (e.g., 7 days before, on the day, when overdue).
+  2. **Milk feedings** — log time, type (breast / formula / expressed) and amount (ml) or duration (min). Show daily count and total, today and a 7-day view.
+  3. **Weight (kg)** and 4. **Length (cm)** — dated entries, history, latest value, simple trend, with plausibility validation that rejects impossible values.
+  5. **Sleep hours** — daily total and 7-day average.
+- Data stays inside the infant care profile (isolated per the Add Care Account text). New labels are localized; charts follow the app style.
+- Accept: each log can be added, edited and deleted by the owner; a viewer-linked account (#21) can only read; vaccine reminders fire.
+
+### Phase 9 — Languages & voice (#3, #15, #14)
+
+**#3 and #15 Whole-app Indian-language support.** *"Convert whole app into preferred language." / "The app must work in all Indian languages and be completely functional in that, including listening, speaking, and the complete whole app including small detailing must also change in preferred language."*
+- Targets: English + the 22 scheduled languages (Appendix B).
+- "Complete" means everything the user can see or hear: labels, buttons, placeholders, validation and error messages, empty states, tooltips, `aria-label`s, page titles, toasts and notifications, emails and push text, chart titles/axes/legends/tooltips, nutrient and unit names, dates/numbers (via `Intl`, with a native-digits option), dish and food names (native script where available, else transliteration, English as last fallback), and **AI Coach replies** (instruct the model to answer in the user's language and pass the language as context).
+- Process: (1) per-language glossary of nutrition and medical terms first, for consistency; (2) machine-translated first pass from the English keys, tracked in a manifest as `reviewed: false` until a native speaker signs off — medical, infant and pregnancy text especially; (3) bundle Noto fonts per script (including Ol Chiki, Meitei Mayek, Arabic/Nastaliq) with no missing-glyph boxes; (4) RTL mirroring for Urdu, Kashmiri and Sindhi, including charts and directional icons; (5) CI: a test that every language has every key, the no-literal-strings lint, and a pseudo-locale for long-string layout stress.
+- Database-driven content (dish names, advice cards, vaccine names) must be translatable through a translations table or JSON.
+
+**Voice (listening and speaking).**
+- Provide speech-to-text and text-to-speech in the user's language across the AI Coach and anywhere voice already exists. Put one `VoiceProvider` interface in front of per-language routing.
+- Evaluate per language and record the result in `docs/upgrade/i18n-voice-matrix.md`. Candidates: browser Web Speech API (coverage varies by browser and OS), cloud STT/TTS (Google Cloud, Azure), and India's Bhashini language APIs.
+- **No silent fallback.** If STT or TTS is unavailable for a language, show a localized notice and disable only that direction (typing and reading still work). Never silently switch the voice to another language. Do not claim voice support for a language you haven't verified.
+- Flow: speech → text → Coach reply in the same language → shown, optionally spoken.
+
+**#14 Pause while listening.** *"Pause button when listening."*
+- While the mic is listening, show **Pause / Resume** beside Stop. Pause keeps the captured transcript **and releases the microphone** (the browser's recording indicator must go off while paused). Resume continues appending; Stop submits. For Web Speech API, which has no native pause, emulate it: stop recognition, keep interim and final text, restart on resume. Localized, accessible (`aria-pressed`) states.
+- If the same control component also drives spoken replies, give it pause/resume too; otherwise leave TTS alone.
+- Accept: manual end-to-end pass in at least Hindi, Telugu, Tamil and Urdu (RTL); automated key-coverage test green for all languages; screenshot pass per script.
+
+### Phase 10 — Hardening and final report
+
+- Run the full test suite, linter, type-check and production build. Re-run the Aarav scenario, the #12 acceptance checks and the demo login.
+- Accessibility pass on every new screen (keyboard, focus order, contrast, screen-reader labels).
+- Produce `docs/upgrade/CHANGELOG.md` and the final report below.
+
+---
+
+## 5. Final report (your last message)
+
+1. A table: `# | status (Done / Partial / Blocked) | key files | tests added | notes` for #1–#21 plus the lab-chart removal.
+2. Every decision from §2 as applied, and any you changed and why.
+3. Dependencies added (with justification), migrations run, env vars required.
+4. The language and voice matrix: per language — UI coverage %, review status, STT yes/no, TTS yes/no, provider.
+5. The menu import review report: unmatched dishes, ambiguous veg/non-veg, special-event days, highlighted cells (Appendix A, point 10).
+6. Open questions and known limitations, plainly stated.
+7. How to run and verify everything locally.
+
+## 6. Do not
+
+- Don't redesign the UI, change the sign-up category step, or alter the Add Care Account create form beyond #5 and #21.
+- Don't remove the ranking model, the food database, the food-search API, or the junk-food analyzer's logic.
+- Don't add anything not in the notes: no account-deletion changes, meal-time reminders, exports, or analytics.
+- Don't invent clinical values or claim voice/translation coverage you haven't verified.
+- Don't commit secrets or log passwords, tokens or reset links.
+
+---
+
+## Appendix A — Anatomy of the NBH dining-menu file
+
+`NBH_Student_Dining_Menu_03rd-16th_Nov_2026.xlsx` has one sheet, `Sheet1` (range B2:Q48).
+
+**Layout**
+- `B2:Q2` merged title: "NBH Student Dining Menu 03/11/26 - 16/11/26". Row 3 holds weekday names and row 4 real dates; **columns D:Q are 14 consecutive days, Tue 3 Nov → Mon 16 Nov 2026**. Column C is the component label; column B is S.No.
+- Blocks: **Breakfast** rows 5–16 · **Lunch** 17–30 · **Hi-Tea** 31–36 · **Dinner** 37–47 · footer row 48 (merged): "Menu can change as per Chef direction and availability of raw material in market."
+- Components — Breakfast (11): Bread / Jam & Butter; Cereals; Boost; Milk; Hot Beverage; Main Dish-1; Main Dish-2; Chutney/Condiments; Nutrition Preparation-1 (Ragi malt and Oat malt alternate); Egg Preparation; Fruit (banana daily). Lunch (13): Salad; Curd; Papad; Pickle; Veg Curry–Gravy; Veg Curry–Dry; Plain Rice; Nutrition Preparation (N/A every day); Flavoured Rice; Indian Breads; Lentil Preparation; Sambhar/Rasam; Desserts. Hi-Tea (5): Snacks (Hot/Cold); Cereals; Breads; Beverage; Hot Beverage. Dinner (10): Salad option; Dish-1; Dish-2; Lentil Preparation; Indian Bread; Rice; Curd; Accompaniment; Pickle; Dessert.
+- About 190 distinct dish strings before de-duplication. Many names are Telugu (Pappu, Pachadi, Vepudu, Vankaya, Gongura) and need native-script names for #15.
+
+**Parsing rules — each of these is a real trap in the file**
+1. **Row labels are unreliable; classify each cell by its text.** Dinner on Sat 7 Nov (col H) and Sat 14 Nov (col O) is tiffin-style (Plain Idly, Khara Bath, Vegetable Kichadi, Peanut Chutney / Sambar) sitting under rows labelled Dish-2 / Lentil / Indian Bread / Rice / Curd. Fri 6 Nov puts "Bagara Rice" under Lentil. Fri 13 Nov puts "Chicken Fried Rice (Red)", "Gobi Fried Rice (Red)" and "Hot Garlic Sauce" under Dish-1 / Dish-2 / Lentil. Chicken biryanis (I23 on Sun 8 Nov, P23 on Sun 15 Nov) sit in the lunch row "Veg Curry – Dry".
+2. **Special-event day:** `I38:I47` is one merged cell reading "Diwali Menu" (Sun 8 Nov dinner) with no dish list. Store it as a special event with no dishes, exclude it from the planning pool, and fall back to a default dinner.
+3. **Not-served tokens:** blank, `NA`, `N/A` (for example, Indian Breads on biryani/pulao days, the entire lunch Nutrition Preparation row).
+4. **Header noise:** meal names repeat across D:Q in the header rows; S.No has errors (Breakfast skips 10; Lunch has "8" twice).
+5. **Normalise spelling and casing** with an alias table plus fuzzy matching: Akukura / AkkuKura / Akkukura Pappu; Semiya / Samiya upma; Milet / Millet Bisibilla / Bisibella Bath; Pualo → Pulao; Doskaya / Dosakaya Pappu; "Egg Egg Bhurji" → Egg Bhurji; Raitha → Raita; Chapathi → Chapati; Corn flakes / Corn Flakes; "Preperation".
+6. **Parse embedded quantities and modifiers** into fields: "Boiled Egg - 02 Pcs Per Serving", "Banana - 01 Pc Per Serving", "Vada Pav -02 Piece Per Person", "ICE CREAM (01 Piece)", "(In Bowl)", "(Spicy)", "(Dry)", "(Red)".
+7. **Compound cells** such as "Peanut Chutney / Sambar", "Dosa / Bombay Chutney", "Milk, Tea, Coffee & Boost": keep the raw text, split into components, default relation = served together.
+8. **Veg / non-veg:** red font marks cooked non-veg dishes (cells I23, P23, D39, E39, G39, K39, L39, N39), but boiled eggs (row 15) are black. Tag by combining text keywords (egg, chicken, mutton, fish, prawn…) + red font + a manual override table, never by row. Non-veg items present: Boiled Egg (2 pcs), Egg Bhurji, Egg Roast, Chicken Vepudu, Chicken Chettinad, Chicken Lababdar, Chicken Fried Rice (Red), Chicken Dum Biryani, Chicken Fry Piece Biryani. Also set `contains_egg`. "Nilagiri Korma" (Thu 5 Nov dinner, black font) defaults to veg — list it for human confirmation.
+9. **Veg substitutes already exist in the menu:** the Egg Preparation slot is Boiled Sweet Corn on Sat 7 Nov (H15) and Boiled Sweet Potato on Sat 14 Nov (O15). Use these as veg-plan substitutes.
+10. **Yellow-filled cells (23)** have no stated meaning (desserts, a few specials, the Chettinad/Lababdar pairs). Keep `highlighted: true`, build no logic on it, and list them in the report so the user can say what they mean.
+11. **No nutrition values in the file.** Map each dish to the app's food DB (fuzzy match, then review). Otherwise create the entry with `nutrition_source: "estimated"` and `needs_review: true`, estimated from IFCT 2017 (NIN) values or standard recipes. List every unmatched dish.
+12. **Dates are in the past.** Treat the 14 columns as a rotating template keyed by `cycle_day` (1–14). Because 14 is a multiple of 7, weekday alignment is preserved: map any date with `(date − anchor Tuesday) mod 14`.
+
+**Target schema (adapt to the app's conventions)**
+```json
+{
+  "dish": {
+    "id": "dish_pongal",
+    "name": { "en": "Pongal", "te": "…", "hi": "…" },
+    "aliases": ["Pongal"],
+    "diet": "veg | nonveg",
+    "contains_egg": false,
+    "course": "main | side | rice | bread | dal | curry | salad | curd | pickle | papad | beverage | cereal | fruit | dessert | snack | condiment",
+    "slots": ["breakfast"],
+    "nutrition_per_serving": { "kcal": 0, "protein_g": 0, "carb_g": 0, "fat_g": 0, "fibre_g": 0 },
+    "nutrition_source": "app_db | ifct2017 | estimated",
+    "needs_review": true
+  },
+  "menu_entry": {
+    "cycle_day": 1,
+    "source_date": "2026-11-03",
+    "slot": "breakfast | lunch | hitea | dinner",
+    "component_label": "Main Dish - 1",
+    "raw": "Pongal",
+    "dish_ids": ["dish_pongal"],
+    "qty": null, "unit": null, "modifier": null,
+    "highlighted": false, "font_red": false,
+    "special_event": null
+  }
+}
+```
+
+## Appendix B — Language registry (English + 22 scheduled languages)
+
+| Script / direction | Languages (code) |
+|---|---|
+| Devanagari, LTR | Hindi (hi), Marathi (mr), Nepali (ne), Sanskrit (sa), Maithili (mai), Konkani (kok), Dogri (doi), Bodo (brx) |
+| Bengali–Assamese, LTR | Bengali (bn), Assamese (as) |
+| Own script, LTR | Gujarati (gu), Kannada (kn), Malayalam (ml), Odia (or), Punjabi/Gurmukhi (pa), Tamil (ta), Telugu (te) |
+| Perso-Arabic, **RTL** | Urdu (ur), Kashmiri (ks), Sindhi (sd) |
+| Ol Chiki, LTR | Santali (sat) |
+| Meitei Mayek, LTR | Manipuri / Meitei (mni) |
+
+Konkani, Sindhi, Kashmiri and Manipuri are written in more than one script; default to the one shown above and record the choice in the registry.
+
+## Appendix C — Reference screenshots in the scan
+
+| Label in scan | Shows | Used by |
+|---|---|---|
+| "5." | Add Care Account dialog | #5, #21 |
+| "7." | "Why Brown Rice Poha Idli?" SHAP modal | #7 |
+| "16." | Login ("Email", "Forgot password?", demo credentials) | #16, #6 |
+| "18." | AI Food Scanner with Scan / Upload / Search buttons | #18, #9 |
+| "remove it" | "Verified Lab Value Trends" line chart | Phase 1 removal, #11 |
+| "21." | Senior Care page (switch-account button, bar-chart style) | #21 |

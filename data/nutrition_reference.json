@@ -1,0 +1,39 @@
+{
+  "version": "2026.1-demo",
+  "disclaimer": "Educational reference ranges only. Not medical advice or diagnosis.",
+  "sources": {
+    "bmr": "Mifflin-St Jeor Equation (1990), Am J Clin Nutr",
+    "bmi": "WHO Asian & Global BMI Classifications",
+    "macros": "ICMR-NIN Nutrient Requirements for Indians (2020) & WHO AMDR",
+    "pregnancy": "ICMR-NIN 2020 Pregnancy Guidelines",
+    "infant": "WHO Child Growth Standards (2006) & IAP Infant Feeding Guidelines",
+    "senior": "ESPEN Practical Guideline on Clinical Nutrition in Geriatrics (60+)"
+  },
+  "activityFactors": {
+    "sedentary": 1.2,
+    "light": 1.375,
+    "moderate": 1.55,
+    "active": 1.725,
+    "very_active": 1.9
+  },
+  "safeCalorieFloors": {
+    "female": 1200,
+    "male": 1500,
+    "other": 1350,
+    "pregnancyExtraT2": 340,
+    "pregnancyExtraT3": 450
+  },
+  "dailyMicronutrients": {
+    "general": { "fibreG": 30, "sugarLimitG": 30, "sodiumLimitMg": 2000, "ironMg": 18, "calciumMg": 1000, "vitaminCMg": 80, "folateMcg": 300, "vitaminDMcg": 15 },
+    "pregnancy": { "fibreG": 32, "sugarLimitG": 25, "sodiumLimitMg": 2000, "ironMg": 27, "calciumMg": 1200, "vitaminCMg": 85, "folateMcg": 600, "vitaminDMcg": 15 },
+    "senior": { "fibreG": 28, "sugarLimitG": 25, "sodiumLimitMg": 1800, "ironMg": 12, "calciumMg": 1200, "vitaminCMg": 80, "folateMcg": 300, "vitaminDMcg": 20 }
+  },
+  "whoGrowthMedianWeightKg": {
+    "male": [3.3, 4.5, 5.6, 6.4, 7.0, 7.5, 7.9, 8.3, 8.6, 8.9, 9.2, 9.4, 9.6],
+    "female": [3.2, 4.2, 5.1, 5.8, 6.4, 6.9, 7.3, 7.6, 7.9, 8.2, 8.5, 8.7, 8.9]
+  },
+  "whoGrowthMedianLengthCm": {
+    "male": [49.9, 54.7, 58.4, 61.4, 63.9, 65.9, 67.6, 69.2, 70.6, 72.0, 73.3, 74.5, 75.7],
+    "female": [49.1, 53.7, 57.1, 59.8, 62.1, 64.0, 65.7, 67.3, 68.7, 70.1, 71.5, 72.8, 74.0]
+  }
+}
